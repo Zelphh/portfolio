@@ -20,7 +20,7 @@ interface CertificateLightboxProps {
 
 /**
  * Full-screen preview of a scan, opened by clicking the hero inside
- * `CertificateDialog` — the same click-to-expand a chat image viewer gives
+ * `StudyBook` — the same click-to-expand a chat image viewer gives
  * you. It grows out of the thumbnail and shrinks back into it on close, and
  * as a second `<dialog>` it stacks above the first and takes escape for
  * itself while it is up.

@@ -8,6 +8,7 @@ import type { Certificate } from './types'
 export const CERTIFICATES: readonly Certificate[] = [
   {
     id: 'udesc-ads',
+    spine: 'ADS',
     kind: 'degree',
     issuer: 'UDESC — Universidade do Estado de Santa Catarina',
     year: '2024 → 2027',
@@ -38,6 +39,7 @@ export const CERTIFICATES: readonly Certificate[] = [
   },
   {
     id: 'cs50x',
+    spine: 'CS50X',
     kind: 'course',
     issuer: 'Harvard University (CS50)',
     year: '2025',
@@ -71,6 +73,7 @@ export const CERTIFICATES: readonly Certificate[] = [
   },
   {
     id: 'java-spring-professional',
+    spine: 'SPRING',
     kind: 'course',
     issuer: 'DevSuperior',
     year: '2024',
@@ -104,6 +107,7 @@ export const CERTIFICATES: readonly Certificate[] = [
   },
   {
     id: 'english-c2',
+    spine: 'C2',
     kind: 'certification',
     issuer: 'EF SET',
     year: '2026',

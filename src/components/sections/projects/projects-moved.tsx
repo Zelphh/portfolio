@@ -108,7 +108,7 @@ export function ProjectsMoved({ locale, label, copy }: ProjectsMovedProps) {
   return (
     <section
       id="projetos"
-      className="border-b border-dashed border-line py-24 lg:py-28"
+      className="py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[73.75rem] px-6 lg:px-10">
         <SectionHeading label={label} />

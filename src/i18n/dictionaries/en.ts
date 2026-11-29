@@ -131,6 +131,16 @@ export const en: Dictionary = {
     certNote: 'Certificate available',
     noCert: 'No certificate published',
     enlarge: 'Enlarge certificate',
+    shelfLabel:
+      'Animated ASCII bookshelf: each study is a coloured book; hover to pull it out and click to open it just below',
+    book: {
+      kind: 'type',
+      year: 'year',
+      hours: 'hours',
+      issuer: 'issuer',
+      hint: '‹ pull another book off the shelf ›',
+      tabs: 'Studies on the shelf',
+    },
     close: 'Close',
   },
 

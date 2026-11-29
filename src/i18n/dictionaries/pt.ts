@@ -131,6 +131,16 @@ export const pt: Dictionary = {
     certNote: 'Certificado disponível',
     noCert: 'Sem certificado publicado',
     enlarge: 'Ampliar certificado',
+    shelfLabel:
+      'Estante de livros em ASCII animada: cada estudo é um livro colorido; passe o cursor para puxá-lo e clique para abri-lo logo abaixo',
+    book: {
+      kind: 'tipo',
+      year: 'ano',
+      hours: 'carga',
+      issuer: 'emissor',
+      hint: '‹ puxe outro livro da estante ›',
+      tabs: 'Estudos na estante',
+    },
     close: 'Fechar',
   },
 
