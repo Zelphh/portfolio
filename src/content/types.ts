@@ -102,6 +102,8 @@ export interface Certificate {
    */
   readonly logo?: string
   readonly name: Localized<string>
+  /** Short title written down its book's spine on the shelf; keep it under eight letters. */
+  readonly spine: string
   /** One-liner on the card, clamped to two lines (four on the tall one). */
   readonly summary: Localized<string>
   /** Long write-up. Paragraphs are separate entries, not one string. */

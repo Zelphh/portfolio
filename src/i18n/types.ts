@@ -127,6 +127,20 @@ export interface Dictionary {
     /** Aria-label for the click-to-zoom scan and the lightbox's close button. */
     enlarge: string
     close: string
+    /** Screen-reader description of the bookshelf under the heading. */
+    shelfLabel: string
+    /** The open book under the shelf. */
+    book: {
+      /** Colophon labels on the left page. */
+      kind: string
+      year: string
+      hours: string
+      issuer: string
+      /** Nudge above the book to pick another one. */
+      hint: string
+      /** Accessible name of the hidden tab list that mirrors the shelf. */
+      tabs: string
+    }
   }
 
   dock: {

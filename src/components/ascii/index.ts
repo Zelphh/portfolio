@@ -41,3 +41,8 @@ export const BlackHoleArt = dynamic(
   () => import('./black-hole-art').then((m) => m.BlackHoleArt),
   { ssr: false },
 )
+
+export const BookshelfArt = dynamic(
+  () => import('./bookshelf-art').then((m) => m.BookshelfArt),
+  { ssr: false },
+)
