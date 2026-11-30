@@ -4,7 +4,7 @@ export const pt: Dictionary = {
   meta: {
     title: 'zelph — Desenvolvedor full stack',
     description:
-      'Portfólio de zelph: Node, React e Postgres, com ASCII art animada e um terminal que responde. Projetos, certificados e contato.',
+      'Portfólio de zelph: Node, React e Postgres, com ASCII art animada e um terminal que responde. Projetos, estudos e contato.',
     ogAlt: 'Português',
   },
 
@@ -51,9 +51,9 @@ export const pt: Dictionary = {
 
   about: {
     paragraphs: [
-      'Sou desenvolvedor full stack e trabalho principalmente com programação web: back-end em Node, front-end em React e banco em Postgres. Ultimamente venho aprendendo Rust, por curiosidade e por demandas relacionadas no trabalho.',
+      'Sou desenvolvedor full stack e trabalho principalmente com programação web: back-end em Node, front-end em React e banco em Postgres. Ultimamente venho aprendendo Rust, por curiosidade e por demandas relacionadas ao trabalho.',
       'Minha base na programação foi construída antes da atual era da IA, então não, não sou dependente de IA para criar código, mas uso uma CLI de IA (Claude) no trabalho para desenvolver projetos.',
-      'Gosto de compartilhar experiências e conhecimentos, sinta-se à vontade para entrar em contato.',
+      'Gosto de compartilhar experiências e conhecimentos, então sinta-se à vontade para entrar em contato.',
     ],
   },
 
@@ -110,7 +110,7 @@ export const pt: Dictionary = {
       'Animação em ASCII com os projetos como planetas orbitando uma estrela. Passe o mouse num planeta para ver o nome e clique para abrir o projeto.',
     pageTitle: 'Projetos — zelph',
     pageDescription:
-      'Os projetos de zelph: apps de desktop em Rust e Tauri, APIs em Spring Boot e exercícios em C e Python.',
+      'Os projetos de zelph: apps de desktop em Rust e Tauri, uma API em Spring Boot e exercícios em C e Python.',
     back: '[ ← cd ~ ]',
     listLabel: 'Lista de projetos',
     listHint: 'Passe o mouse para espiar, clique para abrir. ↑ ↓ navegam.',
@@ -175,7 +175,7 @@ export const pt: Dictionary = {
       certs: 'Lista os estudos e certificados',
       cert: 'Abre um certificado',
       timeline: 'A carreira até aqui',
-      now: 'O que estou fazendo agora',
+      // now: 'O que estou fazendo agora', // comando desativado junto com a seção "agora"
       contact: 'Canais de contato',
       copy: 'Copia um contato',
       cv: 'Baixa o currículo',
@@ -202,9 +202,9 @@ export const pt: Dictionary = {
       uptime: 'Uptime',
     },
     skillsTierPro: 'Profissional',
-    skillsTierProList: '  React · Node.js · PostgreSQL · Git · Docker',
+    skillsTierProList: '  React · Node.js · PostgreSQL · Git · Docker · Rust',
     skillsTierSecondary: 'Secundária',
-    skillsTierSecondaryList: '  Rust · Java · Python · Spring Boot · C',
+    skillsTierSecondaryList: '  Java · Python · Spring Boot · C',
     projectsTitle: 'Projetos',
     projectsWip: 'Em andamento',
     projectsHint: 'Use `open <id>` ou `open <n>` para abrir o card.',

@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: 'zelph — Full stack developer',
     description:
-      "zelph's portfolio: Node, React and Postgres, with animated ASCII art and a terminal that answers. Projects, certificates and contact.",
+      "zelph's portfolio: Node, React and Postgres, with animated ASCII art and a terminal that answers. Projects, studies and contact.",
     ogAlt: 'English',
   },
 
@@ -104,13 +104,13 @@ export const en: Dictionary = {
     counter: '{current} / {total}',
     readMore: '[ + read more ]',
     readLess: '[ − read less ]',
-    movedNote: 'Projects I thought were worth sharing.',
+    movedNote: 'My projects.',
     orbitLabel:
       'ASCII animation of the projects as planets orbiting a star. Hover a planet to see its name and click to open the project.',
     movedLink: '[ cd ~/projects → ]',
     pageTitle: 'Projects — zelph',
     pageDescription:
-      'Projects by zelph: desktop apps in Rust and Tauri, Spring Boot APIs and exercises in C and Python.',
+      'Projects by zelph: desktop apps in Rust and Tauri, a Spring Boot API and exercises in C and Python.',
     back: '[ ← cd ~ ]',
     listLabel: 'Project list',
     listHint: 'Hover to peek, click to open. ↑ ↓ to move.',
@@ -175,7 +175,7 @@ export const en: Dictionary = {
       certs: 'List the studies and certificates',
       cert: 'Open a certificate',
       timeline: 'The career so far',
-      now: "What I'm doing now",
+      // now: "What I'm doing now", // comando desativado junto com a seção "agora"
       contact: 'Contact channels',
       copy: 'Copy a contact',
       cv: 'Download the resume',
@@ -202,9 +202,9 @@ export const en: Dictionary = {
       uptime: 'Uptime',
     },
     skillsTierPro: 'Professional',
-    skillsTierProList: '  React · Node.js · PostgreSQL · Git · Docker',
+    skillsTierProList: '  React · Node.js · PostgreSQL · Git · Docker · Rust',
     skillsTierSecondary: 'Secondary',
-    skillsTierSecondaryList: '  Rust · Java · Python · Spring Boot · C',
+    skillsTierSecondaryList: '  Java · Python · Spring Boot · C',
     projectsTitle: 'Projects',
     projectsWip: 'In progress',
     projectsHint: 'Run `open <id>` or `open <n>` to bring up the card.',

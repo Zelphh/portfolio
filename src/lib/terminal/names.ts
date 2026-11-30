@@ -16,7 +16,7 @@ export const LISTED_COMMANDS = [
   'certs',
   'cert',
   'timeline',
-  'now',
+  // 'now', // desativado junto com a seção "agora"
   'contact',
   'copy',
   'cv',

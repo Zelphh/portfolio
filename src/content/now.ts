@@ -47,8 +47,8 @@ export const NOW: readonly NowEntry[] = [
     icon: '/icons/book.svg',
     tags: [{ label: 'Rust', icon: '/icons/rust.svg' }],
     text: {
-      pt: 'Rust, por curiosidade e pelo engajamento que a linguagem está tendo nos últimos tempos.',
-      en: 'Rust, out of curiosity and because of the traction the language has been getting lately.',
+      pt: 'Rust, por curiosidade e por demandas do trabalho.',
+      en: 'Rust, out of curiosity and because of demands at work.',
     },
   },
   {

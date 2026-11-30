@@ -1,6 +1,6 @@
 # Matheus Tartari
 
-**Desenvolvedor Full Stack Jr.** · Joinville — SC
+**Desenvolvedor Full Stack Jr.** | React, Node.js, Rust, TypeScript · Joinville, SC
 
 - **E-mail:** matheus.tartari@gmail.com
 - **LinkedIn:** [linkedin.com/in/matheusmtar](https://linkedin.com/in/matheusmtar/)
@@ -11,91 +11,58 @@
 
 ## Resumo
 
-Desenvolvedor full stack com foco em programação web: back-end em Node.js, front-end em React e banco de dados PostgreSQL. Base de programação construída antes da era da IA, com fundamentos sólidos em algoritmos, estrutura de dados e orientação a objetos; hoje uso ferramentas de IA (Claude CLI) no trabalho como apoio, não como dependência. Atualmente estudando Rust, tanto por interesse pessoal quanto por demandas do trabalho. Experiência com automação de CI/CD e Docker no dia a dia.
+Desenvolvedor Full Stack Jr. focado em aplicações web e microserviços. Estou no mundo da computação desde os 14 anos e atuo profissionalmente desde 2025. Tenho experiência com React, Node.js, Rust e bancos de dados relacionais, estruturo serviços do zero, normalmente em Rust mas também em outras linguagens, integrados a sistemas existentes. No dia a dia, conto com IA como apoio ao desenvolvimento.
+
+---
+
+## Habilidades técnicas
+
+- **Uso no dia a dia:** React, Node.js, TypeScript, PostgreSQL, SQL, Rust, Git, GitHub, CI/CD, Docker, Tauri
+- **Também conheço:** Java, Spring Boot, Python, C, SQLite, llama.cpp
 
 ---
 
 ## Experiência profissional
 
 ### HSP Software — Desenvolvedor Full Stack Jr.
-**ago 2026 – atualmente**
+**jul 2026 – atual**
 
-- Desenvolvimento web full stack com Node.js, React e PostgreSQL.
-- Criação de workflows de CI/CD para automação de processos.
-- Uso de Docker para padronizar ambientes de desenvolvimento e deploy.
-- Uso de Rust em demandas relacionadas ao trabalho.
+- Efetivado como desenvolvedor júnior após 10 meses de estágio na empresa.
+- Desenvolvimento e manutenção de funcionalidades full stack em plataforma de apoio geral para o setor hospitalar, com Node.js, React e PostgreSQL.
+- Planejamento e desenvolvimento, do zero, de serviços em Rust que rodam separados da aplicação principal e se integram a ela por APIs REST, eventos (WebSocket) e tarefas agendadas (cron).
+- Criação de um servidor MCP (Model Context Protocol) para a empresa, integrando assistentes de IA à plataforma.
+- Uso de Docker e CI/CD para padronizar ambientes e automatizar processos.
 
 ### HSP Software — Estagiário Full Stack
 **set 2025 – jun 2026**
 
-- Desenvolvimento full stack com Node.js, React e PostgreSQL.
+- Desenvolvimento full stack com Node.js, React, PostgreSQL e Python.
 
-### Ambev — Jovem Aprendiz
+### Ambev — Jovem Aprendiz (área administrativa de logística)
 **jul 2024 – set 2025**
-
----
-
-## Formação acadêmica
-
-### Análise e Desenvolvimento de Sistemas (Tecnólogo)
-**UDESC — Universidade do Estado de Santa Catarina** · 2024 – em andamento
-
-Algoritmos, estrutura de dados, banco de dados relacional, engenharia de software e redes.
-
----
-
-## Habilidades técnicas
-
-**Nível profissional (uso ativo no trabalho)**
-- **React** — front-end; páginas bem estruturadas, otimizadas e responsivas com SCSS
-- **Node.js** — back-end
-- **PostgreSQL** — modelagem e banco de dados relacional
-- **Git / GitHub** — versionamento, resolução de conflitos de branches, workflows de CI/CD
-- **Docker** — ambientes reproduzíveis, integração com CI/CD
-- **Rust** — em aprendizado ativo, usado no trabalho e em projetos pessoais
-
-**Nível secundário (projetos pessoais e estudos)**
-- **Java** — primeira linguagem aprofundada; base de orientação a objetos
-- **Spring Boot** — APIs REST, Spring Data JPA, Spring Security, OAuth2, JWT
-- **Python** — fundamentos, Pygame, NumPy
-- **C** — lógica de programação, estrutura de dados, manipulação de memória
-
-**Outros:** TypeScript, Tauri, SQLite, SCSS, HTML/CSS/JavaScript, Flask, SQL/JPQL, Hibernate
 
 ---
 
 ## Projetos
 
-### Spatium (2026) — Tauri · Rust · React
+### Spatium — Tauri, Rust, React, TypeScript, SQLite
 [github.com/Zelphh/Spatium](https://github.com/Zelphh/Spatium)
 
-App desktop para cronometrar e categorizar horas de foco. Front-end em React + TypeScript, back-end em Tauri + Rust, persistência em SQLite local. Timer com três modos (padrão, pomodoro e personalizado), atalhos globais e execução em segundo plano. Duração calculada a partir de um log de eventos da sessão (started/paused/unpaused/finished), o que permite restaurar sessões interrompidas sem perder tempo. Back-end organizado em comandos, serviços e repositórios, com migrações versionadas e views SQL para histórico e estatísticas.
+- App desktop para cronometrar e categorizar horas de foco, com timer em três modos (padrão, pomodoro e personalizado), atalhos globais no SO e execução em segundo plano.
+- Leve: instalador de 3,3 MB, executável de 13 MB e backend em Rust com menos de 10 MB de RAM. Sessões interrompidas são restauradas sem perda de tempo.
 
-### DSCommerce (2024) — Java · Spring Boot · JWT
-[github.com/Zelphh/dscommerce](https://github.com/Zelphh/dscommerce)
+### WhatsRecap — Tauri, Rust, React, TypeScript, SQLite, LLM local
+[github.com/Zelphh/whats-recap](https://github.com/Zelphh/whats-recap)
 
-API REST de e-commerce com Spring Boot, Spring Data JPA e H2. CRUD de produtos, categorias e pedidos; catálogo paginado com busca por nome e categoria e consultas otimizadas (join fetch, projections). Autenticação e autorização com Spring Security (authorization + resource server), OAuth2 com password grant customizado, BCrypt e JWT com roles (usuário/admin). Tratamento centralizado de erros (404, 422, 403). Front-end simples em HTML/CSS/JS consumindo a API. Desenvolvido 100% sem IA.
-
-### Conway's Game of Life (2025) — Python · Pygame
-[github.com/Zelphh/conway-s-game](https://github.com/Zelphh/conway-s-game)
-
-Projeto final do CS50x. Autômato celular com NumPy e Pygame, tabuleiro editável durante a simulação, controle de FPS e salvamento/carregamento do estado em JSON.
-
-### Filter (2024) — C
-[github.com/Zelphh/cs50](https://github.com/Zelphh/cs50)
-
-Programa de linha de comando que aplica filtros em imagens BMP: escala de cinza, espelhamento, desfoque e detecção de bordas (Sobel), manipulando a matriz de pixels diretamente. Desenvolvido sem IA.
+- App desktop que analisa conversas exportadas do WhatsApp (estatísticas, dashboard, busca e chat em português), rodando 100% local, inclusive o modelo de linguagem, sem enviar dados para a nuvem (em desenvolvimento).
+- Importa uma conversa de 5 anos (~190 mil mensagens) em ~0,6 s e calcula as estatísticas em ~0,1 s.
+- Chat com IA local que responde em 1–2 s, com 98% de acerto na interpretação das perguntas e 100% de consistência entre repetições. Os números vêm de consultas, não do modelo, evitando respostas inventadas. Modelo escolhido por benchmark próprio na minha máquina.
 
 ---
 
-## Cursos e certificações
+## Formação e certificações
 
-- **CS50x — Harvard University** (2025, 24h) — C, Python, SQL, Flask, complexidade de algoritmos. [Certificado](https://cs50.harvard.edu/certificates/5f5ac8da-16c8-49d3-894c-023d9845a481)
-- **Java Spring Professional — DevSuperior** (2024, 120h) — API REST, modelagem de domínio, JPA/Hibernate, JPQL, validação, tratamento de exceções, OAuth2 e JWT.
-
----
-
-## Idiomas
-
-- **Português** — nativo
-- **Inglês** — B2 (CEFR), usuário independente: leitura de documentação técnica, escrita e conversação
+- **UDESC**, Tecnólogo em Análise e Desenvolvimento de Sistemas — 2024 – em andamento
+- **Harvard University**, CS50x — 2025
+- **DevSuperior**, Java Spring Professional — 2024
+- **Certificado de Inglês**, EF SET, nível C2 (CEFR) — 2026

@@ -102,7 +102,7 @@ export const PROJECTS: readonly Project[] = [
     badges: { pt: ['Sem IA'], en: ['No AI'] },
     name: { pt: 'DSCommerce', en: 'DSCommerce' },
     summary: {
-      pt: 'API REST de e-commerce com login JWT, papéis e um front pra demonstrar.',
+      pt: 'API REST de e-commerce com login JWT, papéis e um front-end para demonstrar.',
       en: 'E-commerce REST API with JWT login, roles and a front-end to demo it.',
     },
     story: {

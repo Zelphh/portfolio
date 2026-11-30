@@ -1,9 +1,8 @@
 import type { Certificate } from './types'
 
 /**
- * Order is the layout: the first entry gets the tall featured tile, the
- * second the wide one beside it, and the rest share the row underneath —
- * see `LAYOUT` in `certificates-section`.
+ * Order is the shelf: the books stand left to right in this order, and the
+ * first one is the book lying open underneath when the section loads.
  */
 export const CERTIFICATES: readonly Certificate[] = [
   {
@@ -117,12 +116,12 @@ export const CERTIFICATES: readonly Certificate[] = [
     imageAspect: '1200 / 1697',
     previewAspect: '1200 / 880',
     name: {
-      pt: 'Inglês - Proficiência C2',
-      en: 'English - C2 proficiency',
+      pt: 'Inglês — Proficiência C2',
+      en: 'English — C2 proficiency',
     },
     summary: {
-      pt: 'Nível C2 do Quadro Europeu Comum: leitura técnica, escrita e conversação sem camada de tradução no meio.',
-      en: 'C2 on the Common European Framework: technical reading, writing and conversation with no translation layer in between.',
+      pt: 'Nível C2 do Quadro Europeu Comum em leitura e compreensão oral: documentação e conteúdo técnico sem camada de tradução no meio.',
+      en: 'C2 on the Common European Framework in reading and listening: documentation and technical content with no translation layer in between.',
     },
     story: {
       pt: [
@@ -135,8 +134,8 @@ export const CERTIFICATES: readonly Certificate[] = [
       ],
     },
     topics: {
-      pt: ['Leitura técnica', 'Escrita', 'Conversação', 'Compreensão'],
-      en: ['Technical reading', 'Writing', 'Speaking', 'Listening'],
+      pt: ['Leitura', 'Compreensão oral', 'Documentação técnica'],
+      en: ['Reading', 'Listening', 'Technical documentation'],
     },
   },
 ]

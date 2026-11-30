@@ -58,7 +58,7 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Dados', en: 'Data' },
     blurb: {
       pt: [
-        'Um ótimo gerenciador de banco de dados, uso no trabalho e sempre que necessário uso nos meus projetos pessoais.',
+        'Um ótimo gerenciador de banco de dados: uso no trabalho e, sempre que necessário, nos meus projetos pessoais.',
         'Prefiro ele ao MySQL por razões de performance, coerência, extensibilidade, entre outros motivos.',
         'Recomendo dar uma olhada no site: https://youjustneedpostgres.com/',
       ],
@@ -115,16 +115,16 @@ export const SKILLS: readonly Skill[] = [
     tier: 'pro',
     visual: { kind: 'icon', src: icon('rust') },
     marqueeIcon: icon('rust'),
-    note: { pt: 'Aprendendo', en: 'Learning' },
+    note: { pt: 'Serviços', en: 'Services' },
     blurb: {
       pt: [
-        'Estou estudando bastante sobre essa linguagem devido à atenção que ela está ganhando recentemente.',
-        'E acredito que não seja à toa: do que já estudei e usei no trabalho, ela é uma linguagem absurdamente otimizada se comparada com Node, por exemplo.',
-        'Apesar do código seguir paradigmas nada convencionais (o que complica um pouco o aprendizado), planejo usar muito nos meus projetos pessoais.',
+        'Uso no trabalho para construir serviços que rodam à parte da aplicação principal, e sigo estudando bastante a linguagem.',
+        'Do que já estudei e usei no trabalho, ela é uma linguagem absurdamente otimizada se comparada com Node, por exemplo.',
+        'Apesar de o código seguir paradigmas nada convencionais (o que complica um pouco o aprendizado), planejo usar muito nos meus projetos pessoais.',
       ],
       en: [
-        'I have been studying this language a lot because of the attention it has been getting lately.',
-        'And I believe that is not for nothing: from what I have studied and used at work, it is an absurdly optimised language compared to Node, for example.',
+        'I use it at work to build services that run alongside the main application, and I keep studying the language a lot.',
+        'From what I have studied and used at work, it is an absurdly optimised language compared to Node, for example.',
         'Even though the code follows quite unconventional paradigms (which makes learning it a bit harder), I plan to use it a lot on my personal projects.',
       ],
     },
@@ -197,8 +197,8 @@ export const SKILLS: readonly Skill[] = [
     blurb: {
       pt: [
         'Muitos cursos que eu fiz (CS50x é um exemplo) usaram essa linguagem para ensinar lógica de programação.',
-        'Já fiz alguns projetos pessoais usando C como: um aplicador de filtros simples em imagens e um programa de remapeamento de teclas para meu teclado quebrado.',
-        'Também foi a linguagem em que eu aprendi todas as minhas matérias de estrutura de dados da facu.',
+        'Já fiz alguns projetos pessoais usando C, como um aplicador de filtros simples em imagens e um programa de remapeamento de teclas para meu teclado quebrado.',
+        'Também foi a linguagem em que eu aprendi todas as minhas matérias de estrutura de dados da faculdade.',
       ],
       en: [
         'Many courses I took (CS50x being one) used it to teach programming logic.',
