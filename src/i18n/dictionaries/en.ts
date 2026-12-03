@@ -11,6 +11,7 @@ export const en: Dictionary = {
   nav: {
     sobre: 'About',
     experiencia: 'Experience',
+    cases: 'Cases',
     skills: 'Skills',
     projetos: 'Projects',
     certificados: 'Studies',
@@ -42,6 +43,7 @@ export const en: Dictionary = {
   sections: {
     sobre: 'About',
     experiencia: 'Experience',
+    cases: 'Cases',
     skills: 'Skills',
     projetos: 'Projects',
     certificados: 'Studies',
@@ -63,6 +65,19 @@ export const en: Dictionary = {
     blackHole:
       'ASCII animation of a black hole: a ring of light around a shadow, with a disk of orange gas swirling around it.',
     blackHoleCredit: 'ASCII black hole by',
+  },
+
+  cases: {
+    intro:
+      'Some of the work done at HSP, told as problem, solution and result. Only what can be published: no internal screenshots or data.',
+    problem: 'problem',
+    solution: 'solution',
+    result: 'result',
+    benchmark: 'benchmark · before and after',
+    less: 'less',
+    example: 'example run',
+    readMore: 'read the full case',
+    close: 'Close',
   },
 
   now: {

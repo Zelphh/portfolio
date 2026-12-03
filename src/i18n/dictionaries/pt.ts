@@ -11,6 +11,7 @@ export const pt: Dictionary = {
   nav: {
     sobre: 'Sobre',
     experiencia: 'Experiência',
+    cases: 'Cases',
     skills: 'Skills',
     projetos: 'Projetos',
     certificados: 'Estudos',
@@ -42,6 +43,7 @@ export const pt: Dictionary = {
   sections: {
     sobre: 'Sobre',
     experiencia: 'Experiência',
+    cases: 'Cases',
     skills: 'Skills',
     projetos: 'Projetos',
     certificados: 'Estudos',
@@ -63,6 +65,19 @@ export const pt: Dictionary = {
     blackHole:
       'Animação em ASCII de um buraco negro: um anel de luz em volta de uma sombra, com um disco de gás laranja girando ao redor.',
     blackHoleCredit: 'buraco negro em ASCII por',
+  },
+
+  cases: {
+    intro:
+      'Alguns trabalhos feitos na HSP, contados como problema, solução e resultado. Só o que pode ser publicado: sem prints nem dados internos.',
+    problem: 'problema',
+    solution: 'solução',
+    result: 'resultado',
+    benchmark: 'benchmark · antes e depois',
+    less: 'menos',
+    example: 'exemplo de uso',
+    readMore: 'ver case completo',
+    close: 'Fechar',
   },
 
   now: {

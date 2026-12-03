@@ -1,25 +1,30 @@
 # TODO
 
-## Onde mostrar o que fiz na HSP
+## Cases da HSP
 
-Exemplos de casos:
-- Exportação de planilhas reescrita de Python para Rust, com muito mais performance e menos RAM (faltam os números reais)
-- App de tasks interno, tipo um ClickUp próprio (em desenvolvimento)
-- MCP para criar e editar objetos da plataforma
-- Outros que surgirem
+O que a HSP liberou para publicar:
 
-Opções:
-1. **Linha do tempo:** cada caso vira um sub-ramo do nó da HSP, como as promoções, e abre num modal. Deixa claro o contexto, mas pode pesar a linha.
-2. **Página `/projects`:** um filtro "trabalho" e "pessoais", com uma etiqueta "interno / NDA" no lugar do link (o `url` vira opcional). Reaproveita tudo, mas mistura com os projetos pessoais.
-3. **Seção "cases" na home:** entre experiência e projetos, no formato problema → solução → resultado. O Rust ganha barras de antes e depois, e o MCP um replay de conversa. É a que mais chama atenção, mas também a mais trabalhosa.
-4. **Comando no terminal:** `cases` ou `ls ~/hsp`. Só como complemento.
+- Exportações Excel reescritas de Python para Rust, com streaming e benchmark (memória, tempo e CPU)
+- Ferramenta de releases em Rust (Conventional Commits, versão semântica e changelog)
+- Contribuições menores: atualização de PHP legado, migração de consultas MySQL → PostgreSQL e notificações por e-mail e push em Rust
 
-Recomendação: juntar a 1 e a 3, com os dados num só lugar (`src/content/work.ts`). A linha do tempo mostra um link curto e o detalhe fica na seção de cases.
+O app de tasks interno e o MCP não foram liberados e ficam de fora.
 
-Antes de publicar:
-- [ ] Confirmar com a HSP o que pode ser mostrado. Preferir diagramas e ASCII a prints internos.
-- [ ] Pegar os números reais do Rust (tempo e RAM) e não publicar sem eles.
+Feito na branch `feat/cases`:
+
+- [x] Seção "Cases" na home, logo depois da experiência, no formato problema → solução → resultado (`src/content/cases.ts`)
+- [x] Rust com barras de antes e depois em ASCII e a ressalva do método (uma execução por configuração)
+- [x] Releases com um exemplo de execução no lugar de números
+- [x] Cards compactos com animação ASCII (exportação em streaming × buffer; commits subindo a versão), resumo curto e números-chave; o case completo abre num modal
+
+Falta:
+
+- [ ] Trocar "cenário A" e "cenário B" por algo que diga o que muda entre eles (ex.: menos CPU e mais CPU). Se não der para dizer, deixar só o cenário A.
+- [ ] Colocar as contribuições menores como bullets no nó da HSP na linha do tempo. Confirmar em qual cargo (estágio ou jr.) cada uma foi feita.
+- [ ] Link curto da HSP na linha do tempo para a seção de cases.
+- [ ] Comando `cases` no terminal (opcional).
+- [ ] Revisar a seção num celular de verdade (no print de 390px ficou ok).
 
 ## Seção "Estudos" no estilo do resto do site
 
-- [ ] Refazer a seção de certificados ("Estudos") para combinar com a estética terminal e ASCII do resto da página.
+- [x] Refazer a seção de certificados ("Estudos") para combinar com a estética terminal e ASCII do resto da página (estante de livros em ASCII, já na main).

@@ -69,6 +69,25 @@ export interface Dictionary {
     dayTitle: string
   }
 
+  cases: {
+    /** Standfirst under the section heading. */
+    intro: string
+    /** The three steps every case is told in. */
+    problem: string
+    solution: string
+    result: string
+    /** Caption over the before/after bars. */
+    benchmark: string
+    /** After the ratio on each measure, e.g. `73× less`. */
+    less: string
+    /** Caption over an illustrative console block. */
+    example: string
+    /** Link on a card that opens the full case. */
+    readMore: string
+    /** Aria-label for the dialog's close button. */
+    close: string
+  }
+
   skills: {
     tierPro: string
     tierProDescription: string
