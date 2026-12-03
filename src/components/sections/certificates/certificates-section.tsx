@@ -77,7 +77,7 @@ export function CertificatesSection({ locale, label, copy }: CertificatesSection
   return (
     <section
       id="certificados"
-      className="px-6 py-24 lg:px-10 lg:py-28"
+      className="px-6 pb-8 pt-24 lg:px-10 lg:pb-10 lg:pt-28"
     >
       <div className="mx-auto max-w-[73.75rem]">
         <SectionHeading label={label} className="mb-[1.125rem]" />

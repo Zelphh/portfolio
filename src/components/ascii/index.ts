@@ -46,3 +46,8 @@ export const BookshelfArt = dynamic(
   () => import('./bookshelf-art').then((m) => m.BookshelfArt),
   { ssr: false },
 )
+
+export const CaseArt = dynamic(
+  () => import('./case-art').then((m) => m.CaseArt),
+  { ssr: false },
+)

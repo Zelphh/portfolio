@@ -1,6 +1,7 @@
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { AboutSection } from '@/components/sections/about-section'
+import { CasesSection } from '@/components/sections/cases-section'
 import { CertificatesSection } from '@/components/sections/certificates/certificates-section'
 import { ContactSection } from '@/components/sections/contact-section'
 import { ExperienceLog } from '@/components/sections/experience-section'
@@ -63,6 +64,12 @@ export default async function HomePage({ params }: PageProps) {
             label={sections.experiencia}
             copy={dictionary.experience}
             grassLabel={a11y.grass}
+          />
+
+          <CasesSection
+            locale={locale}
+            label={sections.cases}
+            copy={dictionary.cases}
           />
 
           <SkillsSection

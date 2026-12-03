@@ -5,6 +5,7 @@
 export const SECTION_IDS = [
   'sobre',
   'experiencia',
+  'cases',
   'skills',
   'projetos',
   'certificados',
