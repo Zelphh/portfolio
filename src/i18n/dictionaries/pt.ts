@@ -76,7 +76,7 @@ export const pt: Dictionary = {
     benchmark: 'benchmark · antes e depois',
     less: 'menos',
     example: 'exemplo de uso',
-    readMore: 'ver case completo',
+    readMore: 'Ver case completo',
     close: 'Fechar',
   },
 

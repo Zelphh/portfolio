@@ -13,6 +13,8 @@ export const PROJECTS: readonly Project[] = [
       { kind: 'image', src: '/projects/whats-recap-dashboard.png' },
       { kind: 'image', src: '/projects/whats-recap-media.png' },
       { kind: 'image', src: '/projects/whats-recap-chat.png' },
+      { kind: 'image', src: '/projects/whats-recap-arquitetura.svg' },
+      { kind: 'image', src: '/projects/whats-recap-chat.svg' },
     ],
     badges: { pt: ['100% local'], en: ['100% local'] },
     inProgress: true,
@@ -25,12 +27,12 @@ export const PROJECTS: readonly Project[] = [
       pt: [
         'App de desktop que lê o arquivo exportado de uma conversa do WhatsApp entre duas pessoas e transforma ela em estatísticas: quem manda mais mensagens, quem responde mais rápido, palavras e emojis favoritos, horários, figurinhas e áudios. Tudo roda localmente, nenhuma mensagem sai do computador.',
         'Esse é o projeto que eu escolhi para aprender alguns conceitos de IA na prática. A ideia é rodar um modelo localmente, junto do app, e passar pelos conceitos que até agora eu só tinha lido a respeito: embeddings, chunking, RAG e escrita de prompt. Uma conversa de anos é um material ótimo para isso, porque ela nunca cabe inteira no contexto do modelo e obriga a buscar só o trecho certo antes de perguntar.',
-        'Ainda está em andamento. A parte determinística já funciona: ler o export, guardar em um banco local e montar o dashboard com as estatísticas. Falta \'apenas\' a camada de IA em cima disso, com detecção de momentos da relação ao longo do tempo e um chat que responde perguntas sobre a própria conversa.',
+        'O dashboard já mostra as estatísticas, e o chat responde perguntas sobre a conversa citando as mensagens que usou. Ainda estou trabalhando na detecção de momentos da relação ao longo do tempo.',
       ],
       en: [
         'Desktop app that reads the exported file of a WhatsApp chat between two people and turns it into statistics: who sends more messages, who replies faster, favourite words and emojis, times of day, stickers and voice messages. Everything runs locally, no message ever leaves the computer.',
         'This is the project I picked to learn some AI concepts in practice. The idea is to run a model locally, alongside the app, and work through the concepts I had only read about until now: embeddings, chunking, RAG and prompt writing. A conversation spanning years is great material for that, because it never fits whole in the model\'s context and forces you to fetch just the right excerpt before asking.',
-        'It is still in progress. The deterministic part already works: reading the export, storing it in a local database and building the dashboard with the statistics. What is left is \'just\' the AI layer on top of that, with detection of moments in the relationship over time and a chat that answers questions about the conversation itself.',
+        'The dashboard already shows statistics, and the chat answers questions about the conversation and cites the messages it used. I am still working on detecting moments in the relationship over time.',
       ],
     },
   },
@@ -45,6 +47,8 @@ export const PROJECTS: readonly Project[] = [
       { kind: 'image', src: '/projects/spatium-timer.png' },
       { kind: 'image', src: '/projects/spatium-stats.png' },
       { kind: 'image', src: '/projects/spatium-settings.png' },
+      { kind: 'image', src: '/projects/spatium-arquitetura.svg' },
+      { kind: 'image', src: '/projects/spatium-sessao.svg' },
     ],
     name: { pt: 'Spatium', en: 'Spatium' },
     summary: {
@@ -63,6 +67,30 @@ export const PROJECTS: readonly Project[] = [
         'Desktop app to time focus sessions, built with React and TypeScript on the front-end and Tauri with Rust on the back-end, storing everything in a local SQLite database. Each session has a category, a description and notes, and the timer runs in three modes: standard, counting up; pomodoro, with focus and break cycles; and custom, with a duration chosen on the spot.',
         'Made mainly to study Rust and see how building a desktop app works (including global shortcuts and the app keeping running in the background even after it is closed).',
         'Although I had help from AI for things like interfaces and some functions, the parts I consider the most important were done by me, such as the database modelling, the structural decisions and the logic of the core functions.',
+      ],
+    },
+  },
+  {
+    id: 'discord-bot-js',
+    year: '2026',
+    stack: 'Node.js · discord.js · No as a Service',
+    url: 'https://github.com/Zelphh/discord-bot-js',
+    cover: { kind: 'image', src: '/projects/discord-bot-js.png' },
+    name: { pt: 'Discord Bot JS', en: 'Discord Bot JS' },
+    summary: {
+      pt: 'Bot de Discord com o slash command /no, que responde usando a API No as a Service.',
+      en: 'Discord bot with a /no slash command that replies using the No as a Service API.',
+    },
+    story: {
+      pt: [
+        'Bot de Discord feito em Node.js com discord.js v14. Ele registra o slash command /no e, quando alguém usa o comando, faz uma requisição para a API pública No as a Service (https://github.com/hotheadhacker/no-as-a-service), que devolve um jeito criativo de dizer "não". A resposta da API é enviada direto no canal.',
+        'A API não é minha: todo o conteúdo das respostas vem do No as a Service. A parte que eu fiz foi o bot em volta dela, com a chamada HTTP pelo axios, o deferReply para o Discord esperar a resposta da API sem dar timeout e uma mensagem de erro quando a API não responde.',
+        'Foi um projeto pequeno, feito para aprender programação assíncrona, integração com APIs externas e organizar o código em camadas (comandos, serviços e configuração separados), mesmo num bot de um comando só.',
+      ],
+      en: [
+        'Discord bot built in Node.js with discord.js v14. It registers the /no slash command and, when someone uses it, sends a request to the public No as a Service API (https://github.com/hotheadhacker/no-as-a-service), which returns a creative way of saying "no". The API\'s answer is posted straight into the channel.',
+        'The API is not mine: all the reply content comes from No as a Service. What I built is the bot around it, with the HTTP call through axios, a deferReply so Discord waits for the API without timing out, and an error message when the API does not respond.',
+        'It was a small project, made to learn asynchronous programming, integrating with external APIs and organising code in layers (commands, services and configuration kept apart), even in a bot with a single command.',
       ],
     },
   },
@@ -99,6 +127,10 @@ export const PROJECTS: readonly Project[] = [
     stack: 'Java · Spring Boot · JWT',
     url: 'https://github.com/Zelphh/dscommerce',
     cover: { kind: 'image', src: '/projects/dscommerce.png' },
+    gallery: [
+      { kind: 'image', src: '/projects/dscommerce.png' },
+      { kind: 'image', src: '/projects/dscommerce-arquitetura.svg' },
+    ],
     badges: { pt: ['Sem IA'], en: ['No AI'] },
     name: { pt: 'DSCommerce', en: 'DSCommerce' },
     summary: {

@@ -63,15 +63,21 @@ const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x)
 
 // ─── Streaming export ────────────────────────────────────────────────────
 
-/** Seconds per loop, and when each lane finishes inside it. */
-const STREAM_CYCLE = 11
-const RUST_DONE = 2.6
+/**
+ * Rust never sits idle: one export takes `RUST_DONE`, the ✓ shows for
+ * `RUST_PAUSE`, and the next one starts. The loop is three Rust exports
+ * long, so Python's single export restarts in step with them.
+ */
+const RUST_DONE = 2.8
+const RUST_PAUSE = 0.9
+const RUST_RUN = RUST_DONE + RUST_PAUSE
+const STREAM_CYCLE = RUST_RUN * 3
 const PY_BUFFERED = 5.6
 const PY_DONE = 8.6
 
 /** Rows the scene needs; the canvas sizes its font to fit them. */
 export const STREAM_ROWS = 17
-/** A frame with the Python buffer full and Rust already done. */
+/** A frame with the Python buffer full and Rust on its second export. */
 export const STREAM_STILL = 5.4
 
 const DB = ['.---.', '|===|', '|===|', "'---'"]
@@ -106,10 +112,14 @@ export class StreamField extends TextScene {
     let memory: number
     let fileFill: number
     let done: boolean
+    // Exports finished so far this loop, printed beside Rust's file.
+    let finished = 0
 
     if (streaming) {
-      fileFill = clamp01(phase / RUST_DONE)
-      done = phase >= RUST_DONE
+      const local = phase % RUST_RUN
+      fileFill = clamp01(local / RUST_DONE)
+      done = local >= RUST_DONE
+      finished = Math.floor(phase / RUST_RUN) + (done ? 1 : 0)
       memory = done ? 0 : 1 / METER_W
     } else {
       const buffered = clamp01(phase / PY_BUFFERED)
@@ -147,7 +157,12 @@ export class StreamField extends TextScene {
       }
     }
     this.text(fileX, top + 2 + FILE_FILL_ROWS, '└─────┘', DIM, 0.9)
-    if (done) this.text(fileX + FILE_W - 1, top + 2 + FILE_FILL_ROWS + 1, '✓', MOSS)
+    if (streaming && finished > 0) {
+      const tally = `✓ ×${finished}`
+      this.text(fileX + FILE_W - tally.length, top + 2 + FILE_FILL_ROWS + 1, tally, MOSS, done ? 1.2 : 0.8)
+    } else if (done) {
+      this.text(fileX + FILE_W - 1, top + 2 + FILE_FILL_ROWS + 1, '✓', MOSS)
+    }
 
     if (streaming) {
       this.pipe(pipeFrom, pipeTo, pipeY, phase, !done, tag)

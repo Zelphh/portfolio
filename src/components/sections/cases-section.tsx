@@ -22,7 +22,7 @@ export function CasesSection({ locale, label, copy }: CasesSectionProps) {
     >
       <div className="mx-auto grid max-w-[73.75rem] grid-cols-[minmax(0,1fr)] gap-8">
         <SectionHeading label={label} />
-        <p className="-mt-2 max-w-[64ch] text-[0.9375rem] leading-[1.75] text-fg-dim">
+        <p className="-mt-2 text-[0.9375rem] leading-[1.75] text-fg-dim">
           {copy.intro}
         </p>
         <CaseList locale={locale} copy={copy} />

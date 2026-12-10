@@ -76,7 +76,7 @@ export const en: Dictionary = {
     benchmark: 'benchmark · before and after',
     less: 'less',
     example: 'example run',
-    readMore: 'read the full case',
+    readMore: 'Read the full case',
     close: 'Close',
   },
 
