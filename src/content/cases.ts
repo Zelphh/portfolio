@@ -1,7 +1,7 @@
 import type { Localized } from '@/i18n/config'
 
 /** Which animation a case is drawn with (see `@/lib/ascii/cases`). */
-export type CaseArtName = 'stream' | 'release'
+export type CaseArtName = 'stream' | 'release' | 'pipeline'
 
 /**
  * One before/after pair. Values are numbers in `unit` so the bars can be
@@ -21,7 +21,7 @@ export interface CaseStudy {
   /** One short paragraph on the card. The rest waits behind "read more". */
   readonly summary: Localized<string>
   /** Two or three headline numbers drawn big on the card. */
-  readonly highlights: Localized<readonly { readonly value: string; readonly label: string }[]>
+  readonly highlights?: Localized<readonly { readonly value: string; readonly label: string }[]>
   /** Animation on the card and at the top of the dialog. */
   readonly art: CaseArtName
   /** Screen-reader description of that animation. */
@@ -37,6 +37,8 @@ export interface CaseStudy {
   readonly method?: Localized<string>
   /** Illustrative terminal lines, drawn in a small console block. */
   readonly console?: Localized<readonly string[]>
+  /** Public pages about the work: the thing itself, a post about it. */
+  readonly links?: readonly { readonly label: Localized<string>; readonly href: string }[]
 }
 
 /**
@@ -175,5 +177,39 @@ export const CASES: readonly CaseStudy[] = [
         '→ CHANGELOG.md updated',
       ],
     },
+  },
+  {
+    id: 'company-site',
+    company: 'HSP Software',
+    title: {
+      pt: 'Site institucional da HSP',
+      en: "HSP's company website",
+    },
+    summary: {
+      pt: 'Reformulei em Next.js o site institucional da empresa. Os conceitos foram definidos junto com a gerência; eu implementei o código, incluindo as animações do hero, e cuidei da publicação.',
+      en: "I rebuilt the company's website in Next.js. The concepts were worked out together with management; I wrote the code, hero animations included, and handled the publishing.",
+    },
+    art: 'pipeline',
+    artLabel: {
+      pt: 'Animação em ASCII de dados soltos de hospital que chegam pelas laterais e descem pelo centro, atravessando três camadas empilhadas: agregar, tratar e predizer. Cada dado que sai da última vira um alerta de previsão, como a ocupação da UTI amanhã.',
+      en: 'ASCII animation of loose hospital data coming in from the sides and dropping down the middle through three stacked layers: aggregate, clean and predict. Each piece that leaves the last one becomes a forecast alert, such as ICU occupancy tomorrow.',
+    },
+    problem: {
+      pt: 'O site institucional antigo não seguia o padrão que a empresa queria para se apresentar.',
+      en: 'The old company website did not follow the standard the company wanted for presenting itself.',
+    },
+    solution: {
+      pt: 'Os conceitos do novo site foram definidos em conjunto com a gerência. Eu implementei tudo em Next.js, incluindo o hero, em que dados soltos do hospital passam pelas etapas de agregar, tratar e predizer, e fiz toda a publicação.',
+      en: 'The concepts for the new site were worked out together with management. I built all of it in Next.js, including the hero, where loose hospital data goes through aggregating, cleaning and predicting, and did all of the publishing.',
+    },
+    result: {
+      pt: 'O site novo está no ar em hspsoftware.com.br, no padrão definido pela empresa, que o apresentou num post no LinkedIn.',
+      en: 'The new site is live at hspsoftware.com.br, in the standard the company set, and the company presented it in a LinkedIn post.',
+    },
+    stack: ['Next.js', 'React'],
+    links: [
+      { label: { pt: 'hspsoftware.com.br', en: 'hspsoftware.com.br' }, href: 'https://hspsoftware.com.br/' },
+      { label: { pt: 'post da HSP no LinkedIn', en: "HSP's post on LinkedIn" }, href: 'https://lnkd.in/p/d6xaf6Kd' },
+    ],
   },
 ]

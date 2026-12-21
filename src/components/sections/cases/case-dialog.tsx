@@ -109,7 +109,7 @@ export function CaseDialog({ study, locale, copy, onClose }: CaseDialogProps) {
       labelledBy="case-dialog-title"
     >
       <div className="h-[clamp(11rem,32vh,16rem)] overflow-hidden border-b border-line-soft bg-panel px-3 py-3">
-        <CaseArt art={study.art} label={study.artLabel[locale]} />
+        <CaseArt art={study.art} label={study.artLabel[locale]} locale={locale} />
       </div>
 
       <div className="grid gap-7 px-5 pb-7 pt-7 sm:px-9 sm:pb-8 sm:pt-9">
@@ -186,6 +186,23 @@ export function CaseDialog({ study, locale, copy, onClose }: CaseDialogProps) {
               ))}
             </pre>
           </figure>
+        )}
+
+        {study.links && study.links.length > 0 && (
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]">
+            {study.links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-accent transition-colors hover:text-fg"
+                >
+                  {link.label[locale]} <span aria-hidden>↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
 
         <ul className="flex flex-wrap gap-2 border-t border-dashed border-line pt-5">

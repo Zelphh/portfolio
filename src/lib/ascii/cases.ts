@@ -323,3 +323,285 @@ export class ReleaseField extends TextScene {
     }
   }
 }
+
+// ─── Company website ────────────────────────────────────────────────────
+
+/**
+ * Words the pipeline scene prints. The rest of the art is language-free,
+ * but these name the steps and the alerts, so they follow the page.
+ */
+export interface PipelineCopy {
+  readonly steps: readonly [string, string, string]
+  readonly title: string
+  readonly alerts: readonly string[]
+}
+
+export const PIPELINE_COPY: Readonly<Record<'pt' | 'en', PipelineCopy>> = {
+  pt: {
+    steps: ['01 agregar', '02 tratar', '03 predizer'],
+    title: 'previsão',
+    alerts: ['UTI · 96% de ocupação amanhã', 'estoque · 9 itens com perda', 'custos · +14% no próximo mês'],
+  },
+  en: {
+    steps: ['01 aggregate', '02 clean', '03 predict'],
+    title: 'forecast',
+    alerts: ['ICU · 96% occupancy tomorrow', 'stock · 9 items at risk', 'costs · +14% next month'],
+  },
+}
+
+/** Loose hospital data, as it floats over the site's hero. */
+const FRAGMENTS = [
+  { label: 'SpO₂ 97%', sym: '∿', tag: MOSS },
+  { label: 'pedido #7731', sym: '▪', tag: WARM },
+  { label: 'TUSS 4.07.01', sym: '▪', tag: TEXT },
+  { label: 'ticket R$ 8,1k', sym: '$', tag: ACCENT },
+  { label: 'FC 72 bpm', sym: '∿', tag: MOSS },
+  { label: 'lote 22-114', sym: '▪', tag: DIM },
+  { label: 'espera 18 min', sym: '▪', tag: WARM },
+  { label: '0x6A0E', sym: '0', tag: DIM },
+] as const
+
+const SPARK = '▁▂▃▄▅▆▇█'
+
+/** A packet sets off every `PACKET_EVERY` seconds, forever. */
+const PACKET_EVERY = 2
+/** Seconds to slide from the edge to the centre, to fall a row, to be worked on. */
+const SLIDE = 0.8
+const ROW_TIME = 0.09
+const PAUSE = 0.38
+
+export const PIPELINE_ROWS = 18
+const PLATE_TOPS = [3, 7, 11] as const
+const BOX_TOP = 15
+/** Rows a packet stops on: each plate's content, then the alert box. */
+const STOPS = [PLATE_TOPS[0] + 1, PLATE_TOPS[1] + 1, PLATE_TOPS[2] + 1, BOX_TOP + 1] as const
+/** Seconds from a packet's start until it reaches the alert box. */
+const ARRIVE = SLIDE + (STOPS[3] - 1) * ROW_TIME + 3 * PAUSE
+/** First alert fully typed, with the next packet on its way down. */
+export const PIPELINE_STILL = ARRIVE + 1.4
+
+/** What a packet looks like after each plate. */
+const STAGE_LOOK = [
+  { sym: '▪', tag: TEXT },
+  { sym: '▤', tag: MOSS },
+  { sym: '●', tag: ACCENT },
+] as const
+
+/** Deterministic scatter, so a packet always lands in the same spot. */
+const hash = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453
+  return x - Math.floor(x)
+}
+
+interface Packet {
+  readonly i: number
+  /** Seconds since it set off. */
+  readonly age: number
+}
+
+/**
+ * Where a packet is at `age`: sliding in on the top rows, falling, or held
+ * in plate `stop` (0–2), or done. `held` is 0–1 through the pause.
+ */
+function locate(age: number, fromRow: number) {
+  if (age < SLIDE) return { kind: 'slide' as const, slide: age / SLIDE }
+  let left = age - SLIDE
+  let row = fromRow
+  for (let stop = 0; stop < STOPS.length; stop++) {
+    const fall = (STOPS[stop]! - row) * ROW_TIME
+    if (left < fall) return { kind: 'fall' as const, y: row + Math.floor(left / ROW_TIME), stage: stop - 1 }
+    left -= fall
+    row = STOPS[stop]!
+    if (stop === STOPS.length - 1) return { kind: 'done' as const, since: left }
+    if (left < PAUSE) return { kind: 'held' as const, stop, held: left / PAUSE }
+    left -= PAUSE
+  }
+  return { kind: 'done' as const, since: left }
+}
+
+/**
+ * The site's hero told in text, all down the middle: loose hospital data
+ * slides in from the edges, drops through three stacked plates that each
+ * work on it (aggregate, clean, predict) and comes out as an alert.
+ */
+export class PipelineField extends TextScene {
+  constructor(
+    cols: number,
+    rows: number,
+    private readonly copy: PipelineCopy,
+  ) {
+    super(cols, rows)
+  }
+
+  render(t: number) {
+    this.clear()
+    const { cols, copy } = this
+    const cx = Math.floor(cols / 2)
+
+    // Plates as wide as the labels on both sides allow, odd so they centre.
+    let steps: readonly string[] = copy.steps
+    let labelW = Math.max(...steps.map((x) => x.length))
+    let w = Math.min(31, cols - 2 * (labelW + 5))
+    if (w < 11) {
+      steps = steps.map((x) => x.slice(0, 2))
+      labelW = 2
+      w = Math.min(31, cols - 2 * (labelW + 5))
+    }
+    w = Math.max(7, w - (w % 2 === 0 ? 1 : 0))
+    const half = (w - 1) / 2
+    const x0 = cx - 2 - half
+
+    const packets: Packet[] = []
+    const newest = Math.floor(t / PACKET_EVERY)
+    for (let i = newest; i >= 0 && t - i * PACKET_EVERY < ARRIVE + 0.1; i--) {
+      packets.push({ i, age: t - i * PACKET_EVERY })
+    }
+
+    // How hard each plate is working right now: a ripple from the centre.
+    const ripple: (number | null)[] = [null, null, null]
+    for (const p of packets) {
+      const at = locate(p.age, p.i % 2)
+      if (at.kind === 'held') ripple[at.stop] = at.held
+    }
+
+    PLATE_TOPS.forEach((top, k) => {
+      const busy = ripple[k] !== null
+      this.text(x0 - 1 - steps[k]!.length, top + 1, steps[k]!, busy ? ACCENT : DIM, busy ? 1 : 0.7)
+      this.plate(x0, top, w, busy)
+    })
+    this.plateContent(x0, w, half, t, ripple)
+
+    // The line from the last plate to the alert.
+    this.put(cx, BOX_TOP - 1, '│', DIM, 0.45)
+
+    for (const p of packets) this.packet(p, cx)
+
+    this.alert(cx, t)
+  }
+
+  /** A slab in perspective: one row deep, skewed a column a row. */
+  private plate(x: number, top: number, w: number, busy: boolean) {
+    const tag = busy ? TEXT : DIM
+    const lum = busy ? 0.95 : 0.55
+    this.text(x + 2, top, '_'.repeat(w), tag, lum)
+    this.put(x + 1, top + 1, '/', tag, lum)
+    this.put(x + 2 + w, top + 1, '/', tag, lum)
+    this.put(x, top + 2, '/', tag, lum)
+    this.text(x + 1, top + 2, '_'.repeat(w), tag, lum)
+    this.put(x + w + 1, top + 2, '/', tag, lum)
+  }
+
+  /**
+   * What each plate holds: loose bits on the first, cells on the second,
+   * a live curve on the third. A packet being worked on sends a wave out
+   * from the centre that lights them up.
+   */
+  private plateContent(x0: number, w: number, half: number, t: number, ripple: (number | null)[]) {
+    PLATE_TOPS.forEach((top, k) => {
+      const y = top + 1
+      const wave = ripple[k] ?? null
+      for (let c = 0; c < w; c++) {
+        const d = Math.abs(c - half)
+        const boost = wave === null ? 0 : Math.max(0, 1 - Math.abs(d - wave * (half + 2)) / 2) * (1.1 - wave * 0.5)
+        let ch = '·'
+        let tag = DIM
+        let lum = 0.3
+        if (k === 0) {
+          // A few bits drift through; which ones changes over time.
+          const slot = Math.floor(t * 0.7 + hash(c) * 9)
+          if (hash(c * 7 + slot) > 0.72) {
+            const frag = FRAGMENTS[Math.floor(hash(c + slot * 3) * FRAGMENTS.length)]!
+            ch = frag.sym
+            tag = frag.tag
+            lum = 0.45
+          }
+        } else if (k === 1) {
+          if (c % 2 === 0) {
+            ch = '▤'
+            tag = MOSS
+            lum = 0.45
+          }
+        } else {
+          const u = c + t * 3
+          const v = clamp01(0.5 + 0.28 * Math.sin(u * 0.45) + 0.16 * Math.sin(u * 0.17 + 1))
+          ch = SPARK[Math.min(7, Math.floor(v * 8))]!
+          const ahead = c > w * 0.7
+          tag = ahead ? ACCENT : TEXT
+          lum = ahead ? 0.6 : 0.45
+        }
+        if (boost > 0) {
+          lum = Math.min(1.25, lum + boost * 0.8)
+          if (ch === '·') tag = TEXT
+        }
+        this.put(x0 + 2 + c, y, ch, tag, lum)
+      }
+    })
+  }
+
+  /** One packet: a label sliding in, then a glyph dropping down the middle. */
+  private packet(p: Packet, cx: number) {
+    const frag = FRAGMENTS[p.i % FRAGMENTS.length]!
+    const fromRow = p.i % 2
+    const at = locate(p.age, fromRow)
+    if (at.kind === 'done') return
+
+    if (at.kind === 'slide') {
+      // From one edge or the other, the label's centre moves to the middle.
+      const len = frag.label.length
+      const ease = 1 - (1 - at.slide) ** 3
+      const start = p.i % 2 === 0 ? 1 : this.cols - 1 - len
+      const end = cx - Math.floor(len / 2)
+      const x = Math.round(start + (end - start) * ease)
+      if (at.slide < 0.8) {
+        this.text(x, fromRow, frag.label, frag.tag, Math.min(1, at.slide * 4) * 0.9)
+      } else {
+        // The label folds into its glyph just before it drops.
+        this.put(cx, fromRow, frag.sym, frag.tag, 1.1)
+      }
+      return
+    }
+
+    const stage = at.kind === 'held' ? at.stop : at.stage
+    const look = stage < 0 ? frag : STAGE_LOOK[stage]!
+    const y = at.kind === 'held' ? STOPS[at.stop]! : at.y
+    this.put(cx, y, look.sym, look.tag, 1.2)
+  }
+
+  /** The alert box under the plates; each packet that arrives writes a new one. */
+  private alert(cx: number, t: number) {
+    const { cols, copy } = this
+    const longest = Math.max(...copy.alerts.map((a) => a.length))
+    const inner = Math.min(longest + 4, cols - 4)
+    const textRoom = inner - 4
+    const x = cx - Math.floor((inner + 2) / 2)
+
+    const arrived = Math.floor((t - ARRIVE) / PACKET_EVERY)
+    const since = arrived >= 0 ? t - ARRIVE - arrived * PACKET_EVERY : -1
+    const flash = since >= 0 ? Math.max(0, 1 - since / 0.6) : 0
+    const edge = flash > 0 ? ACCENT : DIM
+    const edgeLum = 0.6 + flash * 0.6
+
+    const title = `─ ${copy.title} `
+    this.text(x, BOX_TOP, '┌' + title + '─'.repeat(Math.max(0, inner - title.length)) + '┐', edge, edgeLum)
+    this.text(x + 3, BOX_TOP, copy.title, flash > 0 ? ACCENT : TEXT, 0.8 + flash * 0.4)
+    this.put(x, BOX_TOP + 1, '│', edge, edgeLum)
+    this.put(x + inner + 1, BOX_TOP + 1, '│', edge, edgeLum)
+    this.text(x, BOX_TOP + 2, '└' + '─'.repeat(inner) + '┘', edge, edgeLum)
+    // The packet itself lands on the box's top edge.
+    if (flash > 0) this.put(cx, BOX_TOP, '┴', ACCENT, 0.8 + flash * 0.5)
+
+    if (arrived < 0) {
+      this.text(cx - 1, BOX_TOP + 1, '···', DIM, 0.5)
+      return
+    }
+    const message = copy.alerts[arrived % copy.alerts.length]!.slice(0, textRoom)
+    const typed = Math.min(message.length, Math.floor(since * 40))
+    this.put(x + 2, BOX_TOP + 1, '●', ACCENT, 0.8 + flash * 0.5)
+    const [head, ...rest] = message.split(' · ')
+    const headLen = Math.min(typed, head!.length)
+    this.text(x + 4, BOX_TOP + 1, message.slice(0, headLen), TEXT, 1.1)
+    if (rest.length) {
+      this.text(x + 4 + headLen, BOX_TOP + 1, message.slice(headLen, typed), DIM, 1.2)
+    }
+  }
+}
