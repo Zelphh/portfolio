@@ -2,7 +2,7 @@ import Image from 'next/image'
 import type { Dictionary } from '@/i18n/types'
 import { HeroActions } from './hero-actions'
 import { HeroField } from './hero-field'
-import { HeroGreeting } from './hero-greeting'
+import { SITE } from '@/content/site'
 import { HeroSkills } from './hero-skills'
 
 interface HeroSectionProps {
@@ -15,8 +15,6 @@ const CORNER = 'absolute text-sm leading-none text-accent'
 /**
  * Server-rendered hero: copy and calls to action on the left, a framed
  * cut-out photo on the right standing in front of a drifting ASCII field.
- * Only the greeting, the buttons and the field need the browser, so the
- * headline and paragraph are in the initial HTML.
  *
  * The frame and the photo share the same horizontal center but not the same
  * box: the photo is taller than the frame, so the head rises out of it.
@@ -24,17 +22,12 @@ const CORNER = 'absolute text-sm leading-none text-accent'
 export function HeroSection({ copy }: HeroSectionProps) {
   return (
     <section data-hero className="relative grid min-h-[calc(100svh-var(--header-height))] items-center border-b border-dashed border-line px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:px-10">
-      <div className="relative z-[2] py-15 lg:left-[3.125rem]">
-        <p className="mb-7.5 text-sm uppercase tracking-[0.3em] text-fg-fainter">
-          {copy.welcome}
-        </p>
-
-        <h1 className="m-0 text-balance font-display text-[clamp(3.75rem,9.6vw,10.5rem)] font-extrabold leading-[0.9] tracking-[-0.035em] text-fg">
-          <HeroGreeting greetings={copy.greetings} epithets={copy.epithets} />
+      <div className="relative z-[2] min-w-0 py-15 lg:pl-[3.125rem]">
+        <h1 className="m-0 whitespace-nowrap font-display text-[min(8vw,5rem)] lg:text-[min(3.9vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg">
+          {SITE.fullName}
         </h1>
-
-        <p className="mt-[2.375rem] max-w-[44ch] text-[1.1875rem] leading-[1.8] text-fg-dim">
-          {copy.paragraph}
+        <p className="mt-4 text-xl font-semibold text-accent sm:text-2xl">
+          {copy.role}
         </p>
 
         <HeroActions copy={copy.cta} />

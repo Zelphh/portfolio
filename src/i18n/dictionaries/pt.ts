@@ -20,22 +20,7 @@ export const pt: Dictionary = {
   },
 
   hero: {
-    welcome: '~/ bem-vindo',
-    greetings: {
-      morning: 'Bom dia,',
-      afternoon: 'Boa tarde,',
-      evening: 'Boa noite,',
-    },
-    epithets: [
-      'curioso',
-      'fera',
-      'pessoa',
-      'amigo?',
-      'viajante',
-      // 'visitante',
-    ],
-    paragraph:
-      'Bem-vindo ao meu site. Aqui eu compartilho o que construo, o que ando aprendendo e quaisquer outras coisas que eu ache interessantes.',
+    role: 'Desenvolvedor Full Stack',
     cta: { projects: 'ver projetos', contact: 'falar comigo' },
     photoAlt: 'Foto de Matheus Tartari, o Zelph',
   },

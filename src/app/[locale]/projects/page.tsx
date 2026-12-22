@@ -45,9 +45,9 @@ export default async function ProjectsPage({ params }: PageProps) {
         </Link>
 
         <div className="hidden items-baseline gap-3 sm:flex">
-          <pre aria-hidden className="m-0 text-[0.5625rem] leading-[1.05] text-moss-light">
+          <span aria-hidden className="font-mono text-xl font-bold leading-none text-accent">
             {LOGO_MARK}
-          </pre>
+          </span>
           <span className="text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-fg-strong">
             {SITE.name}
           </span>

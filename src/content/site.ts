@@ -1,6 +1,7 @@
 /** Single source of truth for identity, URLs and analytics-free metadata. */
 export const SITE = {
   name: 'zelph',
+  fullName: 'Matheus Melle Tártari',
   email: 'matheus.tartari@gmail.com',
   /** Absolute origin, used for canonical URLs and Open Graph tags. */
   url: 'https://zelph.dev',
@@ -12,7 +13,4 @@ export const SITE = {
   resume: '/curriculo.pdf',
 } as const
 
-/** ASCII mark used in the header, kept out of JSX so it stays readable. */
-export const LOGO_MARK = `  /\\
- /  \\
-/____\\`
+export const LOGO_MARK = '>_'

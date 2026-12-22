@@ -20,12 +20,7 @@ export interface Dictionary {
   nav: Readonly<Record<SectionId, string>>
 
   hero: {
-    welcome: string
-    /** Keyed by time of day — read client-side from the visitor's own clock. */
-    greetings: Readonly<{ morning: string; afternoon: string; evening: string }>
-    /** Shown after the greeting one at a time, cycling in this exact order. */
-    epithets: readonly [string, ...string[]]
-    paragraph: string
+    role: string
     cta: { projects: string; contact: string }
     /** Alt text for the cut-out photo beside the headline. */
     photoAlt: string

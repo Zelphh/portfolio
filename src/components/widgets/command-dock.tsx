@@ -56,10 +56,6 @@ export function CommandDock({ locale, terminal, dock }: CommandDockProps) {
   const router = useRouter()
 
   const pastHero = usePastHero()
-  // An open panel keeps the dock up even if the reader scrolls back to the
-  // hero, so a console session is never yanked out from under them.
-  const shown = pastHero || panel !== null
-
   const bootedAtRef = useRef(0)
   const printRef = useRef(output.print)
   printRef.current = output.print
@@ -226,13 +222,7 @@ export function CommandDock({ locale, terminal, dock }: CommandDockProps) {
   )
 
   return (
-    <div
-      inert={!shown}
-      className={cn(
-        'fixed bottom-6 left-6 z-[80] flex flex-col items-start gap-2 font-mono transition-[opacity,translate] duration-300 ease-[var(--ease-out-soft)]',
-        shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
-      )}
-    >
+    <div className="fixed bottom-6 left-6 z-[80] flex flex-col items-start gap-2 font-mono">
       <TerminalPanel
         open={panel === 'terminal'}
         copy={terminal}
@@ -260,7 +250,7 @@ export function CommandDock({ locale, terminal, dock }: CommandDockProps) {
         type="button"
         onClick={() => toggle('actions')}
         aria-expanded={panel === 'actions'}
-        className={TRIGGER_CLASS}
+        className={cn(TRIGGER_CLASS, !pastHero && panel !== 'actions' && 'hidden')}
       >
         <span
           aria-hidden

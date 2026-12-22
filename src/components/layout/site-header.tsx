@@ -76,9 +76,9 @@ export function SiteHeader({
       )}
     >
       <div className="flex items-baseline gap-3">
-        <pre aria-hidden className="m-0 text-[0.5625rem] leading-[1.05] text-accent">
+        <span aria-hidden className="font-mono text-xl font-bold leading-none text-accent">
           {LOGO_MARK}
-        </pre>
+        </span>
         <span className="text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-fg-strong">
           {SITE.name}
         </span>

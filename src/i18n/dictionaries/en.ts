@@ -20,22 +20,7 @@ export const en: Dictionary = {
   },
 
   hero: {
-    welcome: '~/ welcome',
-    greetings: {
-      morning: 'Good morning,',
-      afternoon: 'Good afternoon,',
-      evening: 'Good evening,',
-    },
-    epithets: [
-      'curious one',
-      'champ',
-      'person',
-      'friend?',
-      'traveler',
-      // 'visitor',
-    ],
-    paragraph:
-      "Welcome to my site. Here I share what I build, what I'm learning and anything else I find interesting.",
+    role: 'Full Stack Developer',
     cta: { projects: 'see projects', contact: 'talk to me' },
     photoAlt: 'Photo of Matheus Tartari, aka Zelph',
   },
