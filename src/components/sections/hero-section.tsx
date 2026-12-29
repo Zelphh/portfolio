@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { Dictionary } from '@/i18n/types'
 import { HeroActions } from './hero-actions'
 import { HeroField } from './hero-field'
+import { HeroRole } from './hero-role'
 import { SITE } from '@/content/site'
 import { HeroSkills } from './hero-skills'
 
@@ -26,9 +27,7 @@ export function HeroSection({ copy }: HeroSectionProps) {
         <h1 className="m-0 whitespace-nowrap font-display text-[min(8vw,5rem)] lg:text-[min(3.9vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg">
           {SITE.fullName}
         </h1>
-        <p className="mt-4 text-xl font-semibold text-accent sm:text-2xl">
-          {copy.role}
-        </p>
+        <HeroRole role={copy.role} />
 
         <HeroActions copy={copy.cta} />
       </div>

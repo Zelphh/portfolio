@@ -23,13 +23,13 @@ export function HeroActions({ copy }: HeroActionsProps) {
     }
 
   return (
-    <div className="mt-[2.875rem] flex flex-wrap items-center gap-3">
+    <div className="mt-9 flex flex-wrap items-center gap-2.5">
       <a
         href="#projetos"
         onClick={glide('projetos')}
-        className="flex items-center gap-2.5 rounded-full bg-accent px-[1.125rem] py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition-[background-color,translate] duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:bg-fg"
+        className="flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-ink transition-[background-color,translate] duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:bg-fg"
       >
-        <span>[ {copy.projects} ]</span>
+        <span>{copy.projects}</span>
         <span aria-hidden>-&gt;</span>
       </a>
 
@@ -38,7 +38,7 @@ export function HeroActions({ copy }: HeroActionsProps) {
         // Contact sits right above the footer, so lining its top up under the
         // header would leave it at the top with the footer filling the rest.
         onClick={glide('contato', 'center')}
-        className="flex items-center gap-2.5 rounded-full border border-dashed border-moss px-[1.125rem] py-[0.6875rem] text-xs uppercase tracking-[0.16em] text-fg-muted transition-[border-color,color,translate] duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+        className="flex items-center gap-2 rounded-full border border-dashed border-moss px-4 py-[0.5625rem] text-[0.6875rem] uppercase tracking-[0.16em] text-fg-muted transition-[border-color,color,translate] duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:border-accent hover:text-accent"
       >
         <span aria-hidden className="text-accent">
           @
