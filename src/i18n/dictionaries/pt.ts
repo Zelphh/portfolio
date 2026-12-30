@@ -2,7 +2,7 @@ import type { Dictionary } from '../types'
 
 export const pt: Dictionary = {
   meta: {
-    title: 'zelph — Desenvolvedor full stack',
+    title: 'Zelph - Desenvolvedor full stack',
     description:
       'Portfólio de zelph: Node, React e Postgres, com ASCII art animada e um terminal que responde. Projetos, estudos e contato.',
     ogAlt: 'Português',
@@ -107,7 +107,7 @@ export const pt: Dictionary = {
     movedLink: '[ cd ~/projects → ]',
     orbitLabel:
       'Animação em ASCII com os projetos como planetas orbitando uma estrela. Passe o mouse num planeta para ver o nome e clique para abrir o projeto.',
-    pageTitle: 'Projetos — zelph',
+    pageTitle: 'Projetos - Zelph',
     pageDescription:
       'Os projetos de zelph: apps de desktop em Rust e Tauri, uma API em Spring Boot e exercícios em C e Python.',
     back: '[ ← cd ~ ]',

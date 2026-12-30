@@ -1,4 +1,4 @@
-# Matheus Tartari
+# Matheus Melle Tártari
 
 **Desenvolvedor Full Stack Jr.** | React, Node.js, Rust, TypeScript · Joinville, SC
 
@@ -11,7 +11,7 @@
 
 ## Resumo
 
-Desenvolvedor Full Stack Jr. focado em aplicações web e microserviços. Estou no mundo da computação desde os 14 anos e atuo profissionalmente desde 2025. Tenho experiência com React, Node.js, Rust e bancos de dados relacionais, estruturo serviços do zero, normalmente em Rust mas também em outras linguagens, integrados a sistemas existentes. No dia a dia, conto com IA como apoio ao desenvolvimento.
+Desenvolvedor Full Stack Jr. focado em aplicações web e microserviços. Estou no mundo da computação desde os 14 anos e atuo profissionalmente desde 2025. Tenho experiência com React, Node.js, Rust e bancos de dados relacionais. Estruturo serviços do zero, normalmente em Rust mas também em outras linguagens, integrados a sistemas existentes. No dia a dia, conto com IA como apoio ao desenvolvimento.
 
 ---
 
@@ -29,9 +29,10 @@ Desenvolvedor Full Stack Jr. focado em aplicações web e microserviços. Estou 
 
 - Efetivado como desenvolvedor júnior após 10 meses de estágio na empresa.
 - Desenvolvimento e manutenção de funcionalidades full stack em plataforma de apoio geral para o setor hospitalar, com Node.js, React e PostgreSQL.
-- Planejamento e desenvolvimento, do zero, de serviços em Rust que rodam separados da aplicação principal e se integram a ela por APIs REST, eventos (WebSocket) e tarefas agendadas (cron).
-- Criação de um servidor MCP (Model Context Protocol) para a empresa, integrando assistentes de IA à plataforma.
-- Uso de Docker e CI/CD para padronizar ambientes e automatizar processos.
+- Planejamento e desenvolvimento, do zero, de serviços independentes em Rust integrados à aplicação principal por APIs REST, WebSocket e tarefas agendadas (cron).
+- Criação de um servidor MCP em Rust para a empresa, com 81 ferramentas que substituem trabalho manual em demandas recorrentes.
+- Reescrita em Rust do serviço de exportação para Excel (antes em Python): em mais de 1 milhão de linhas, o pico de memória caiu de ~654 MB para ~9 MB e o tempo, de ~13 min para ~2 min.
+- Novo site institucional da empresa em Next.js, com animações modernas no hero e publicação: [hspsoftware.com.br](https://hspsoftware.com.br/)
 
 ### HSP Software — Estagiário Full Stack
 **set 2025 – jun 2026**
@@ -54,9 +55,9 @@ Desenvolvedor Full Stack Jr. focado em aplicações web e microserviços. Estou 
 ### WhatsRecap — Tauri, Rust, React, TypeScript, SQLite, LLM local
 [github.com/Zelphh/whats-recap](https://github.com/Zelphh/whats-recap)
 
-- App desktop que analisa conversas exportadas do WhatsApp (estatísticas, dashboard, busca e chat em português), rodando 100% local, inclusive o modelo de linguagem, sem enviar dados para a nuvem (em desenvolvimento).
+- App desktop em desenvolvimento que analisa conversas exportadas do WhatsApp (estatísticas, dashboard, busca e chat em português), 100% local, inclusive o modelo de linguagem.
 - Importa uma conversa de 5 anos (~190 mil mensagens) em ~0,6 s e calcula as estatísticas em ~0,1 s.
-- Chat com IA local que responde em 1–2 s, com 98% de acerto na interpretação das perguntas e 100% de consistência entre repetições. Os números vêm de consultas, não do modelo, evitando respostas inventadas. Modelo escolhido por benchmark próprio na minha máquina.
+- Chat com IA local que responde em 1–2 s, com 98% de acerto na interpretação das perguntas (43 de 44) e 100% de consistência em 3 repetições de cada uma. Os números vêm de consultas, não do modelo, evitando respostas inventadas. Modelo escolhido por benchmark próprio na minha máquina.
 
 ---
 

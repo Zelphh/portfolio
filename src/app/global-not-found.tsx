@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import { NotFoundView } from '@/components/not-found-view'
-import { SITE } from '@/content/site'
 import { display, mono } from './fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: `404 — ${SITE.name}`,
+  title: '404 - Zelph',
   robots: { index: false, follow: false },
 }
 
