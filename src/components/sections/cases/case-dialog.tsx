@@ -89,7 +89,7 @@ function MeasureBars({
 
 /**
  * The whole case: the animation again as a header, problem → solution →
- * result, then the benchmark bars or the example run. Rendered only while
+ * result, then the benchmark bars, if any. Rendered only while
  * open; `Modal` handles focus, escape, scroll lock and the motion.
  */
 export function CaseDialog({ study, locale, copy, onClose }: CaseDialogProps) {
@@ -98,7 +98,7 @@ export function CaseDialog({ study, locale, copy, onClose }: CaseDialogProps) {
     { key: 'solution', label: copy.solution, text: study.solution[locale] },
     { key: 'result', label: copy.result, text: study.result[locale] },
   ]
-  const consoleLines = study.console?.[locale]
+  const stack = study.stack.map((tool) => (typeof tool === 'string' ? tool : tool[locale]))
 
   return (
     <Modal
@@ -163,31 +163,6 @@ export function CaseDialog({ study, locale, copy, onClose }: CaseDialogProps) {
           </figure>
         )}
 
-        {consoleLines && (
-          <figure className="grid gap-3 rounded-lg border border-line-soft bg-panel p-5">
-            <figcaption className="text-[0.6875rem] uppercase tracking-[0.22em] text-fg-fainter">
-              {copy.example}
-            </figcaption>
-            <pre className="overflow-x-auto text-[0.8125rem] leading-[1.7]">
-              {consoleLines.map((line) => (
-                <span
-                  key={line}
-                  className={cn(
-                    'block',
-                    line.startsWith('$')
-                      ? 'text-fg-strong'
-                      : line.startsWith('→')
-                        ? 'text-accent'
-                        : 'text-fg-dim',
-                  )}
-                >
-                  {line}
-                </span>
-              ))}
-            </pre>
-          </figure>
-        )}
-
         {study.links && study.links.length > 0 && (
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]">
             {study.links.map((link) => (
@@ -206,7 +181,7 @@ export function CaseDialog({ study, locale, copy, onClose }: CaseDialogProps) {
         )}
 
         <ul className="flex flex-wrap gap-2 border-t border-dashed border-line pt-5">
-          {study.stack.map((tool) => (
+          {stack.map((tool) => (
             <li
               key={tool}
               className="rounded-full border border-line-strong px-2.5 py-[0.3125rem] text-[0.6875rem] tracking-[0.12em] text-fg-subtle"

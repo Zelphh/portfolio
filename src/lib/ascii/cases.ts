@@ -1,13 +1,13 @@
 /**
- * The two case-study animations: an Excel export streamed in Rust against
- * the buffered Python one, and a release tool bumping a version as commits
- * cross the release line. Both are drawn as text into a cell grid that
- * `AsciiCanvas` paints, like the other field art.
+ * The case-study animations: an Excel export streamed in Rust against the
+ * buffered Python one, an MCP server turning a prompt into finished work,
+ * and the company website's hero. All are drawn as text into a cell grid
+ * that `AsciiCanvas` paints, like the other field art.
  */
 
 import type { CellField, Rgb } from './field'
 
-/** Colour tags shared by both scenes. */
+/** Colour tags shared by the scenes. */
 const DIM = 0
 const TEXT = 1
 const ACCENT = 2
@@ -17,9 +17,9 @@ const MOSS = 4
 export const CASE_COLORS: readonly Rgb[] = [
   [124, 128, 115], // dim lines
   [190, 193, 181], // text
-  [231, 231, 74], // accent: rust, features
-  [201, 116, 74], // warm: python, breaking changes
-  [143, 160, 114], // moss: fixes, notes
+  [231, 231, 74], // accent: rust, calls
+  [201, 116, 74], // warm: python
+  [143, 160, 114], // moss: done, notes
 ]
 
 /** Base class: a grid that is cleared each frame and written as text. */
@@ -202,125 +202,159 @@ export class StreamField extends TextScene {
   }
 }
 
-// ─── Release automation ─────────────────────────────────────────────────
-
-/** Commit types in the order they arrive, looping. */
-const COMMITS = [
-  'feat', 'fix', 'chore', 'fix', 'feat', 'docs', 'fix', 'fix',
-  'feat', 'chore', 'fix', 'feat', 'docs', 'fix', 'feat', 'feat!',
-] as const
-type CommitType = (typeof COMMITS)[number]
-
-const START: readonly [number, number, number] = [1, 4, 2]
-/** Columns between commits, and how fast they slide left. */
-const COMMIT_GAP = 11
-const COMMIT_SPEED = 7
-
-export const RELEASE_ROWS = 16
-/** A frame just after a minor bump, with commits on both sides. */
-export const RELEASE_STILL = 9.3
-
-/** Blank columns between digits, so `1.5.1` does not run together. */
-const GLYPH_GAP = 2
-
-const GLYPHS: Readonly<Record<string, readonly string[]>> = {
-  '0': ['███', '█ █', '█ █', '█ █', '███'],
-  '1': [' █ ', '██ ', ' █ ', ' █ ', '███'],
-  '2': ['███', '  █', '███', '█  ', '███'],
-  '3': ['███', '  █', '███', '  █', '███'],
-  '4': ['█ █', '█ █', '███', '  █', '  █'],
-  '5': ['███', '█  ', '███', '  █', '███'],
-  '6': ['███', '█  ', '███', '█ █', '███'],
-  '7': ['███', '  █', ' █ ', ' █ ', ' █ '],
-  '8': ['███', '█ █', '███', '█ █', '███'],
-  '9': ['███', '█ █', '███', '  █', '███'],
-  '.': [' ', ' ', ' ', ' ', '█'],
-  v: ['   ', '   ', '█ █', '█ █', ' █ '],
-}
-
-function bump(version: [number, number, number], type: CommitType): string | null {
-  if (type === 'feat!') {
-    version[0]++
-    version[1] = 0
-    version[2] = 0
-    return 'major'
-  }
-  if (type === 'feat') {
-    version[1]++
-    version[2] = 0
-    return 'minor'
-  }
-  if (type === 'fix') {
-    version[2]++
-    return 'patch'
-  }
-  return null
-}
-
-const typeTag = (type: CommitType) =>
-  type === 'feat' ? ACCENT : type === 'fix' ? MOSS : type === 'feat!' ? WARM : DIM
+// ─── MCP server ─────────────────────────────────────────────────────────
 
 /**
- * Commits slide in from the right and cross a release line in the middle.
- * Each one that crosses bumps the big version above by its Conventional
- * Commits type: `feat` minor, `fix` patch, `feat!` major, the rest nothing.
+ * Words the MCP scene prints, in the language of the page. What the server
+ * can do is confidential: nothing here may name or hint at a feature.
  */
-export class ReleaseField extends TextScene {
+export interface McpCopy {
+  readonly tools: string
+  readonly platform: string
+  readonly done: string
+}
+
+export const MCP_COPY: Readonly<Record<'pt' | 'en', McpCopy>> = {
+  pt: { tools: '81 ferramentas', platform: 'plataforma', done: 'pronto' },
+  en: { tools: '81 tools', platform: 'platform', done: 'done' },
+}
+
+/** Requests as redacted words: only their shape shows, never a text. */
+const REQUESTS = ['▒▒▒▒▒ ▒▒ ▒▒▒▒▒▒ ▒▒▒▒', '▒▒▒▒▒▒▒▒ ▒▒ ▒▒▒▒▒ ▒▒ ▒▒▒▒', '▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒ ▒▒ ▒▒▒▒'] as const
+
+/** One dot per tool: 27 × 3 = 81. */
+const TOOL_COLS = 27
+const TOOL_ROWS = 3
+/** Tools each request calls, in order, as [column, row]. */
+const CALLS: readonly (readonly (readonly [number, number])[])[] = [
+  [[4, 1], [13, 0], [21, 2]],
+  [[18, 0], [8, 2], [15, 1]],
+  [[23, 1], [11, 2], [6, 0]],
+]
+
+/** Seconds into a request at which each step starts. */
+const ASK_TYPED = 1.3
+const TOOLS_AT = 1.7
+const CALLS_AT = 2.3
+const CALL_TIME = 0.4
+const CALLS_DONE = CALLS_AT + 3 * CALL_TIME
+const ANSWER_AT = CALLS_DONE + 0.35
+const REQUEST_TIME = 5.8
+
+const PROMPT_TOP = 0
+const TOOLS_TOP = 5
+const PLATFORM_TOP = 12
+export const MCP_ROWS = 15
+/** The first request answered, its three tools still lit. */
+export const MCP_STILL = ANSWER_AT + 0.9
+
+/**
+ * One prompt doing the manual work: a request is typed, drops into the
+ * server, a scan crosses its 81 tools, three of them are called in turn,
+ * and the platform answers with the job done.
+ */
+export class McpField extends TextScene {
+  constructor(
+    cols: number,
+    rows: number,
+    private readonly copy: McpCopy,
+  ) {
+    super(cols, rows)
+  }
+
   render(t: number) {
     this.clear()
-    const { cols } = this
-    const gate = Math.floor(cols / 2)
-    const lineY = 11
+    const { cols, copy } = this
+    const cx = Math.floor(cols / 2)
+    const n = Math.floor(t / REQUEST_TIME)
+    const local = t - n * REQUEST_TIME
+    const request = REQUESTS[n % REQUESTS.length]!
 
-    // Commit i sits at `gate + (i + 1) * GAP - travelled` and has crossed
-    // once that is at or left of the gate.
-    const travelled = t * COMMIT_SPEED
-    const crossed = Math.max(0, Math.floor(travelled / COMMIT_GAP))
+    // Dots spread out when there is room; the boxes follow their width.
+    const step = cols >= TOOL_COLS * 2 + 5 ? 2 : 1
+    const gridW = (TOOL_COLS - 1) * step + 1
+    const inner = Math.min(gridW + 4, cols - 2)
+    const x = cx - Math.floor((inner + 2) / 2)
+    const gridX = x + 1 + Math.floor((inner - gridW) / 2)
 
-    const version: [number, number, number] = [...START]
-    let last: string | null = null
-    for (let i = 0; i < crossed; i++) {
-      last = bump(version, COMMITS[i % COMMITS.length]!) ?? last
+    // The prompt, typed with a cursor that blinks once it is sent.
+    const sent = local >= ASK_TYPED
+    this.box(x, PROMPT_TOP, inner, 1, 'prompt', '', sent ? DIM : TEXT, sent ? 0.6 : 0.9)
+    const typed = Math.round(clamp01(local / (ASK_TYPED - 0.2)) * request.length)
+    this.put(x + 2, PROMPT_TOP + 1, '>', ACCENT)
+    this.text(x + 4, PROMPT_TOP + 1, request.slice(0, typed), TEXT, sent ? 0.5 : 0.7)
+    if (!sent || local % 1 < 0.5) this.put(x + 4 + typed, PROMPT_TOP + 1, '█', ACCENT, 0.8)
+
+    // The server and its tools.
+    const working = local >= TOOLS_AT && local < CALLS_DONE
+    this.box(x, TOOLS_TOP, inner, TOOL_ROWS, 'mcp · rust', copy.tools, working ? ACCENT : DIM, working ? 0.9 : 0.6)
+    this.tools(gridX, step, local, CALLS[n % CALLS.length]!)
+
+    // The platform. The last answer stays, dimmed, until the next one lands.
+    const since = local - ANSWER_AT
+    const answered = since >= 0
+    const flash = answered ? Math.max(0, 1 - since / 0.7) : 0
+    this.box(x, PLATFORM_TOP, inner, 1, copy.platform, '', flash > 0 ? MOSS : DIM, 0.6 + flash * 0.6)
+    if (answered || n > 0) {
+      const length = answered ? Math.floor(since * 40) : copy.done.length
+      this.put(x + 2, PLATFORM_TOP + 1, '✓', MOSS, answered ? 1 + flash * 0.25 : 0.5)
+      this.text(x + 4, PLATFORM_TOP + 1, copy.done.slice(0, length), answered ? TEXT : DIM, answered ? 1.1 : 0.6)
+    } else {
+      this.text(x + 2, PLATFORM_TOP + 1, '···', DIM, 0.5)
     }
-    const lastType = crossed > 0 ? COMMITS[(crossed - 1) % COMMITS.length]! : null
-    const since = travelled / COMMIT_SPEED - (crossed * COMMIT_GAP) / COMMIT_SPEED
-    const flash = lastType && lastType !== 'chore' && lastType !== 'docs' ? Math.max(0, 1 - since / 0.7) : 0
 
-    // Big version number.
-    const label = `v${version.join('.')}`
-    const glyphs = [...label].map((ch) => GLYPHS[ch]!)
-    const width = glyphs.reduce((w, g) => w + g[0]!.length + GLYPH_GAP, -GLYPH_GAP)
-    let x = Math.round(gate - width / 2)
-    for (const glyph of glyphs) {
-      glyph.forEach((row, r) => this.text(x, 1 + r, row, TEXT, 0.8 + flash * 0.45))
-      x += glyph[0]!.length + GLYPH_GAP
+    // What travels between the boxes: the request down, then the calls.
+    this.wire(cx, PROMPT_TOP + 3, TOOLS_TOP - 1, (local - ASK_TYPED) / (TOOLS_AT - ASK_TYPED), TEXT)
+    this.wire(cx, TOOLS_TOP + TOOL_ROWS + 2, PLATFORM_TOP - 1, (local - CALLS_DONE) / (ANSWER_AT - CALLS_DONE), ACCENT)
+  }
+
+  /** The 81 dots: a scan runs across them, then the called ones light up. */
+  private tools(x: number, step: number, local: number, calls: (typeof CALLS)[number]) {
+    const scan = ((local - TOOLS_AT) / (CALLS_AT - TOOLS_AT)) * (TOOL_COLS + 4) - 2
+    const fade = 1 - clamp01((local - (REQUEST_TIME - 0.6)) / 0.6)
+    for (let r = 0; r < TOOL_ROWS; r++) {
+      for (let c = 0; c < TOOL_COLS; c++) {
+        const near = Math.max(0, 1 - Math.abs(c - scan) / 2.5)
+        this.put(x + c * step, TOOLS_TOP + 1 + r, near > 0.4 ? '▪' : '·', near > 0 ? TEXT : DIM, 0.6 + near * 0.5)
+      }
     }
+    calls.forEach(([c, r], i) => {
+      const age = local - CALLS_AT - i * CALL_TIME
+      if (age < 0) return
+      const pop = Math.max(0, 1 - age / CALL_TIME)
+      const y = TOOLS_TOP + 1 + r
+      this.put(x + c * step, y, '■', ACCENT, (0.8 + pop * 0.45) * fade)
+      // Brackets hold the tool only while its call runs.
+      if (pop > 0) {
+        this.put(x + c * step - 1, y, '[', ACCENT, 0.5 + pop * 0.6)
+        this.put(x + c * step + 1, y, ']', ACCENT, 0.5 + pop * 0.6)
+      }
+    })
+  }
 
-    // What the last commit did to it.
-    if (lastType) {
-      const shown = last && flash > 0 ? `↑ ${last} · ${lastType}` : lastType
-      this.text(Math.round(gate - shown.length / 2), 7, shown, flash > 0 ? typeTag(lastType) : DIM, 0.6 + flash * 0.6)
+  /** A box `inner` wide with a name on its top edge and a note on the right. */
+  private box(x: number, top: number, inner: number, height: number, name: string, note: string, tag: number, lum: number) {
+    this.text(x, top, `┌${'─'.repeat(inner)}┐`, tag, lum)
+    this.label(x + 2, top, name, TEXT)
+    if (note) this.label(x + inner - note.length - 2, top, note, ACCENT)
+    for (let r = 1; r <= height; r++) {
+      this.put(x, top + r, '│', tag, lum)
+      this.put(x + inner + 1, top + r, '│', tag, lum)
     }
+    this.text(x, top + height + 1, `└${'─'.repeat(inner)}┘`, tag, lum)
+  }
 
-    // The commit line and the release gate.
-    for (let cx = 1; cx < cols - 1; cx++) this.put(cx, lineY, '─', DIM, 0.55)
-    this.put(gate, lineY - 1, '│', MOSS, 0.8)
-    this.put(gate, lineY, '┼', MOSS, 1)
-    this.put(gate, lineY + 1, '│', MOSS, 0.8)
-    this.text(gate - 3, lineY + 3, 'release', MOSS, 0.75)
+  /** Text on a box's edge, with the line cleared a column on each side. */
+  private label(x: number, y: number, s: string, tag: number) {
+    for (let i = 0; i < s.length + 2; i++) this.put(x + i, y, ' ', DIM)
+    this.text(x + 1, y, s, tag, 0.9)
+  }
 
-    const first = Math.max(0, crossed - Math.ceil(gate / COMMIT_GAP) - 1)
-    const lastVisible = crossed + Math.ceil(cols / COMMIT_GAP) + 1
-    for (let i = first; i <= lastVisible; i++) {
-      const cx = gate + (i + 1) * COMMIT_GAP - travelled
-      if (cx < 1 || cx >= cols - 1) continue
-      const type = COMMITS[i % COMMITS.length]!
-      const released = i < crossed
-      const lum = released ? 0.55 : 1
-      this.put(cx, lineY, released ? '○' : '●', typeTag(type), lum)
-      // Label sits under its commit, kept off the gate's own label.
-      this.text(cx - Math.floor(type.length / 2), lineY + 1, type, typeTag(type), lum * 0.9)
-    }
+  /** A short vertical line; `at` 0–1 is where a packet is along it. */
+  private wire(x: number, from: number, to: number, at: number, tag: number) {
+    for (let y = from; y <= to; y++) this.put(x, y, '│', DIM, 0.45)
+    if (at < 0 || at >= 1) return
+    this.put(x, from + Math.floor(at * (to - from + 1)), '●', tag, 1.2)
   }
 }
 

@@ -38,7 +38,7 @@ export function HeroActions({ copy }: HeroActionsProps) {
         // Contact sits right above the footer, so lining its top up under the
         // header would leave it at the top with the footer filling the rest.
         onClick={glide('contato', 'center')}
-        className="flex items-center gap-2 rounded-full border border-dashed border-moss px-4 py-[0.5625rem] text-[0.6875rem] uppercase tracking-[0.16em] text-fg-muted transition-[border-color,color,translate] duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+        className="flex items-center gap-2 rounded-full border border-solid border-moss px-4 py-[0.5625rem] text-[0.6875rem] uppercase tracking-[0.16em] text-fg-muted transition-[border-color,color,translate] duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:border-accent hover:text-accent"
       >
         <span aria-hidden className="text-accent">
           @

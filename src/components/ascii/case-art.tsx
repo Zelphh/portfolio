@@ -2,13 +2,14 @@
 
 import {
   CASE_COLORS,
+  MCP_COPY,
+  MCP_ROWS,
+  MCP_STILL,
+  McpField,
   PIPELINE_COPY,
   PIPELINE_ROWS,
   PIPELINE_STILL,
   PipelineField,
-  RELEASE_ROWS,
-  RELEASE_STILL,
-  ReleaseField,
   STREAM_ROWS,
   STREAM_STILL,
   StreamField,
@@ -26,12 +27,13 @@ const SCENES = {
     still: STREAM_STILL,
     trail: 0.2,
   },
-  release: {
-    create: (cols: number, rows: number) => new ReleaseField(cols, rows),
-    rows: RELEASE_ROWS,
-    still: RELEASE_STILL,
-    // Labels ride along with the commits; a trail would smear them.
-    trail: 0,
+  mcp: {
+    create: (cols: number, rows: number, locale: Locale) =>
+      new McpField(cols, rows, MCP_COPY[locale]),
+    rows: MCP_ROWS,
+    still: MCP_STILL,
+    // Short enough to soften the scan without smearing the typed text.
+    trail: 0.1,
   },
   pipeline: {
     create: (cols: number, rows: number, locale: Locale) =>

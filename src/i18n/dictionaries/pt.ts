@@ -38,8 +38,8 @@ export const pt: Dictionary = {
 
   about: {
     paragraphs: [
-      'Sou desenvolvedor full stack e trabalho principalmente com programação web: back-end em Node, front-end em React e banco em Postgres. Ultimamente venho aprendendo Rust, por curiosidade e por demandas relacionadas ao trabalho.',
-      'Minha base na programação foi construída antes da atual era da IA, então não, não sou dependente de IA para criar código, mas uso uma CLI de IA (Claude) no trabalho para desenvolver projetos.',
+      'Sou desenvolvedor full stack e trabalho principalmente com programação web: back-end em Node, front-end em React e banco em Postgres. Também escrevo serviços em Rust, que hoje fazem parte do meu dia a dia na HSP Software.',
+      'Trabalho em um time pequeno, por isso tenho uma responsabilidade ampla: já passei por desde funcionalidades full stack a serviços independentes em Rust, automação de releases e até o site institucional da empresa.',
       'Gosto de compartilhar experiências e conhecimentos, então sinta-se à vontade para entrar em contato.',
     ],
   },
@@ -60,7 +60,6 @@ export const pt: Dictionary = {
     result: 'resultado',
     benchmark: 'benchmark · antes e depois',
     less: 'menos',
-    example: 'exemplo de uso',
     readMore: 'Ver case completo',
     close: 'Fechar',
   },

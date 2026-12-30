@@ -75,8 +75,6 @@ export interface Dictionary {
     benchmark: string
     /** After the ratio on each measure, e.g. `73× less`. */
     less: string
-    /** Caption over an illustrative console block. */
-    example: string
     /** Link on a card that opens the full case. */
     readMore: string
     /** Aria-label for the dialog's close button. */

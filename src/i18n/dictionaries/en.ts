@@ -60,7 +60,6 @@ export const en: Dictionary = {
     result: 'result',
     benchmark: 'benchmark · before and after',
     less: 'less',
-    example: 'example run',
     readMore: 'Read the full case',
     close: 'Close',
   },

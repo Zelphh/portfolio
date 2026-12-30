@@ -20,19 +20,19 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: true,
     highlights: {
       pt: [
-        'Desenvolvimento web full stack com Node.js, React e PostgreSQL.',
+        'Desenvolvimento web full stack com Node.js, React e PostgreSQL em uma plataforma de apoio geral para o setor hospitalar.',
+        'Serviços independentes em Rust, integrados à aplicação principal por APIs REST, WebSocket e tarefas agendadas (cron).',
         'Criação de workflows de CI/CD para automatizar processos do time.',
         'Docker para padronizar os ambientes de desenvolvimento e deploy.',
-        'Serviços em Rust que rodam à parte da aplicação principal e se integram a ela.',
       ],
       en: [
-        'Full stack web development with Node.js, React and PostgreSQL.',
+        'Full stack web development with Node.js, React and PostgreSQL on a general-purpose support platform for the hospital sector.',
+        'Independent Rust services integrated with the main application through REST APIs, WebSocket and scheduled tasks (cron).',
         "Building CI/CD workflows to automate the team's processes.",
         'Docker to standardise the development and deploy environments.',
-        'Rust services that run alongside the main application and integrate with it.',
       ],
     },
-    stack: ['Node.js', 'React', 'PostgreSQL', 'Docker', 'CI/CD', 'Rust'],
+    stack: ['Node.js', 'React', 'PostgreSQL', 'Rust', 'Docker', 'CI/CD', 'Next.js', 'WebSocket'],
   },
   {
     id: 'hsp-intern',
@@ -47,7 +47,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       pt: ['Desenvolvimento full stack com Node.js, React e PostgreSQL.'],
       en: ['Full stack development with Node.js, React and PostgreSQL.'],
     },
-    stack: ['Node.js', 'React', 'PostgreSQL'],
+    stack: ['Node.js', 'React', 'PostgreSQL', 'Python'],
   },
   {
     id: 'ambev',
@@ -58,7 +58,10 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       end: { pt: 'Set 2025', en: 'Sep 2025' },
     },
     current: false,
-    highlights: { pt: [], en: [] },
+    highlights: {
+      pt: ['Atuação na área administrativa de logística.'],
+      en: ['Worked in logistics administration.'],
+    },
     stack: [],
   },
 ]

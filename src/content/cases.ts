@@ -1,7 +1,7 @@
 import type { Localized } from '@/i18n/config'
 
 /** Which animation a case is drawn with (see `@/lib/ascii/cases`). */
-export type CaseArtName = 'stream' | 'release' | 'pipeline'
+export type CaseArtName = 'stream' | 'mcp' | 'pipeline'
 
 /**
  * One before/after pair. Values are numbers in `unit` so the bars can be
@@ -29,14 +29,13 @@ export interface CaseStudy {
   readonly problem: Localized<string>
   readonly solution: Localized<string>
   readonly result: Localized<string>
-  readonly stack: readonly string[]
+  /** Tool names; only the ones that change with the language are localized. */
+  readonly stack: readonly (string | Localized<string>)[]
   /** Names of the two sides of every measure, e.g. Python and Rust. */
   readonly sides?: { readonly before: string; readonly after: string }
   readonly measures?: readonly CaseMeasure[]
   /** How the numbers were taken, printed small under the bars. */
   readonly method?: Localized<string>
-  /** Illustrative terminal lines, drawn in a small console block. */
-  readonly console?: Localized<readonly string[]>
   /** Public pages about the work: the thing itself, a post about it. */
   readonly links?: readonly { readonly label: Localized<string>; readonly href: string }[]
 }
@@ -121,62 +120,48 @@ export const CASES: readonly CaseStudy[] = [
     },
   },
   {
-    id: 'release-tool',
+    id: 'mcp-server',
     company: 'HSP Software',
     title: {
-      pt: 'Automação de releases',
-      en: 'Release automation',
+      pt: 'Servidor MCP em Rust para a plataforma da HSP',
+      en: "Rust MCP server for HSP's platform",
     },
     summary: {
-      pt: 'Uma ferramenta em Rust que lê os commits, calcula a próxima versão e escreve o changelog. O mesmo fluxo de release para projetos de stacks diferentes.',
-      en: 'A Rust tool that reads the commits, works out the next version and writes the changelog. The same release flow for projects on different stacks.',
+      pt: 'Criei, em Rust, um servidor MCP que conecta assistentes de IA à nossa plataforma. Demandas simples e repetitivas, do dia a dia e de clientes, passam a ser atendidas com um prompt, sem trabalho manual.',
+      en: 'I built an MCP server in Rust that connects AI assistants to our platform. Simple, repetitive requests, from day-to-day work and from clients, are now handled with a prompt, with no manual work.',
     },
     highlights: {
       pt: [
-        { value: '1', label: 'fluxo para todas as stacks' },
-        { value: '0', label: 'versões escolhidas na mão' },
+        { value: '81', label: 'ferramentas' },
+        { value: '10+', label: 'tipos de solução' },
       ],
       en: [
-        { value: '1', label: 'flow for every stack' },
-        { value: '0', label: 'versions picked by hand' },
+        { value: '81', label: 'tools' },
+        { value: '10+', label: 'types of solution' },
       ],
     },
-    art: 'release',
+    art: 'mcp',
     artLabel: {
-      pt: 'Animação em ASCII de commits atravessando uma linha de release; a cada feat, fix ou mudança que quebra compatibilidade, o número da versão sobe.',
-      en: 'ASCII animation of commits crossing a release line; with every feat, fix or breaking change, the version number goes up.',
+      pt: 'Animação em ASCII de um pedido digitado num prompt que desce até o servidor MCP, percorre uma grade de 81 ferramentas, aciona três delas e chega à plataforma, que responde com a tarefa concluída.',
+      en: 'ASCII animation of a request typed into a prompt that drops into the MCP server, scans a grid of 81 tools, calls three of them and reaches the platform, which answers with the task done.',
     },
     problem: {
-      pt: 'Cada projeto, com uma stack diferente, tinha seu próprio jeito de versionar e escrever changelog.',
-      en: 'Each project, on a different stack, had its own way of versioning and writing a changelog.',
+      pt: 'Quem mexe bastante na plataforma gastava muito tempo em trabalho manual para atender demandas simples e repetitivas, tanto do dia a dia quanto de clientes.',
+      en: 'People who work in the platform a lot spent too much time on manual work to handle simple, repetitive requests, both day-to-day ones and those from clients.',
     },
     solution: {
-      pt: 'Criei uma ferramenta em Rust que lê os commits no padrão Conventional Commits, calcula a próxima versão semântica e gera o changelog.',
-      en: 'I built a Rust tool that reads commits in the Conventional Commits format, works out the next semantic version and writes the changelog.',
+      pt: 'Criei um servidor MCP em Rust que expõe a plataforma como 81 ferramentas para assistentes de IA, cobrindo mais de 10 tipos de solução para problemas recorrentes.',
+      en: 'I built an MCP server in Rust that exposes the platform as 81 tools for AI assistants, covering more than 10 types of solution to recurring problems.',
     },
     result: {
-      pt: 'Um fluxo de release só, igual em todos os projetos, sem decidir versão na mão.',
-      en: 'One release flow, the same across every project, with no version picked by hand.',
+      pt: 'Pedidos que antes exigiam passos manuais na plataforma agora são feitos em um prompt.',
+      en: 'Requests that used to take manual steps in the platform are now done in one prompt.',
     },
-    stack: ['Rust', 'Conventional Commits', 'SemVer', 'CI/CD'],
-    console: {
-      pt: [
-        '$ release',
-        '  feat: exportação em streaming',
-        '  fix: cabeçalho duplicado',
-        '  chore: atualiza dependências',
-        '→ 1.4.2 → 1.5.0',
-        '→ CHANGELOG.md atualizado',
-      ],
-      en: [
-        '$ release',
-        '  feat: streaming export',
-        '  fix: duplicated header',
-        '  chore: update dependencies',
-        '→ 1.4.2 → 1.5.0',
-        '→ CHANGELOG.md updated',
-      ],
-    },
+    stack: [
+      'Rust',
+      'MCP (Model Context Protocol)',
+      { pt: 'Assistentes de IA', en: 'AI assistants' },
+    ],
   },
   {
     id: 'company-site',
