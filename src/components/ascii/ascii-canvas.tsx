@@ -57,7 +57,7 @@ interface AsciiCanvasProps {
  * Canvas shell for per-cell field art: a box, a canvas sized to it, the
  * field rendered into it every frame, plus a fading trail and glow layers.
  *
- * Used instead of `AsciiStage`'s `<pre>` when every letter carries its own
+ * A canvas rather than a `<pre>` because every letter carries its own
  * colour and brightness: thousands of coloured spans per frame would choke
  * the DOM, while a canvas draws them for the price of a `fillText` each.
  *

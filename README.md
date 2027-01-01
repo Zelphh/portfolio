@@ -34,7 +34,7 @@ src/
 │   └── sitemap.ts            /sitemap.xml
 │
 ├── components/
-│   ├── ascii/                Arte ASCII animada (paisagem, café, fogueira, buraco negro,
+│   ├── ascii/                Arte ASCII animada (paisagem, café, buraco negro,
 │   │                         órbita dos projetos, estante de estudos, logos)
 │   │   └── index.ts          Entradas lazy — todas com `ssr: false`
 │   ├── layout/               Header, footer (com o Tetris), seletor de idioma
@@ -94,8 +94,8 @@ token) e sai como HTML puro. Como o site é exportado estático, o gráfico é t
 o último build; se o GitHub não responder, a seção sai sem o gráfico em vez de quebrar o
 build. Com a seção desativada, a busca também fica desligada.
 
-**Animação nunca passa pelo React.** Os frames ASCII são escritos direto em `innerHTML` via
-ref, e o Tetris desenha no canvas dentro de um único efeito. Reconciliar milhares de nós 30
+**Animação nunca passa pelo React.** Os frames ASCII são desenhados direto num canvas via
+ref, e o Tetris desenha no dele dentro de um único efeito. Reconciliar milhares de nós 30
 vezes por segundo dominaria a main thread para algo decorativo.
 
 **Nada anima fora da tela.** `useAnimationLoop` concentra o rAF com throttle de fps, um

@@ -12,11 +12,6 @@ import dynamic from 'next/dynamic'
  * fetched only when the section that uses it is part of the page.
  */
 
-export const BonfireArt = dynamic(
-  () => import('./bonfire-art').then((m) => m.BonfireArt),
-  { ssr: false },
-)
-
 export const CoffeeArt = dynamic(
   () => import('./coffee-art').then((m) => m.CoffeeArt),
   { ssr: false },
