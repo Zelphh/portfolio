@@ -11,6 +11,7 @@ export const LISTED_COMMANDS = [
   'whoami',
   'neofetch',
   'skills',
+  'cases',
   'projects',
   'open',
   'certs',

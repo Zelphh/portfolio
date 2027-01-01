@@ -11,7 +11,7 @@ export type SkillVisual =
   | { kind: 'icon'; src: string }
   | { kind: 'ascii'; logo: AsciiLogoName }
 
-export type AsciiLogoName = 'react' | 'node' | 'git'
+export type AsciiLogoName = 'react' | 'node' | 'git' | 'c' | 'rust'
 
 export interface Skill {
   readonly id: string

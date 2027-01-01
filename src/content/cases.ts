@@ -60,12 +60,12 @@ export const CASES: readonly CaseStudy[] = [
     highlights: {
       pt: [
         { value: '73×', label: 'menos memória no pico' },
-        { value: '6,5×', label: 'mais rápido no maior cenário' },
+        { value: '6,5×', label: 'mais rápido em 1M+ linhas' },
         { value: '1M+', label: 'linhas por exportação' },
       ],
       en: [
         { value: '73×', label: 'less peak memory' },
-        { value: '6.5×', label: 'faster in the largest scenario' },
+        { value: '6.5×', label: 'faster on 1M+ rows' },
         { value: '1M+', label: 'rows per export' },
       ],
     },
@@ -97,26 +97,20 @@ export const CASES: readonly CaseStudy[] = [
       },
       {
         id: 'idle-memory',
-        label: { pt: 'memória em repouso', en: 'idle memory' },
+        label: { pt: 'memória em idle', en: 'idle memory' },
         before: { value: 78, display: '~78 MB' },
         after: { value: 5, display: '~5 MB' },
       },
       {
-        id: 'time-a',
-        label: { pt: 'tempo · cenário A', en: 'time · scenario A' },
+        id: 'time',
+        label: { pt: 'tempo', en: 'time' },
         before: { value: 780, display: '~13 min' },
         after: { value: 120, display: '~2 min' },
       },
-      {
-        id: 'time-b',
-        label: { pt: 'tempo · cenário B', en: 'time · scenario B' },
-        before: { value: 150, display: '~2,5 min' },
-        after: { value: 48, display: '~48 s' },
-      },
     ],
     method: {
-      pt: 'Mesma consulta nas duas versões, uma execução por configuração. Valores aproximados, que descrevem os cenários medidos.',
-      en: 'Same query on both versions, one run per configuration. Values are approximate and describe the measured scenarios.',
+      pt: 'Mesma consulta nas duas versões, uma execução por configuração.',
+      en: 'Same query on both versions, one run per configuration.',
     },
   },
   {
@@ -147,10 +141,10 @@ export const CASES: readonly CaseStudy[] = [
     },
     problem: {
       pt: 'Quem mexe bastante na plataforma gastava muito tempo em trabalho manual para atender demandas simples e repetitivas, tanto do dia a dia quanto de clientes.',
-      en: 'People who work in the platform a lot spent too much time on manual work to handle simple, repetitive requests, both day-to-day ones and those from clients.',
+      en: 'People who use the platform heavily spent a lot of time on manual work to handle simple, repetitive requests, both day-to-day ones and those from clients.',
     },
     solution: {
-      pt: 'Criei um servidor MCP em Rust que expõe a plataforma como 81 ferramentas para assistentes de IA, cobrindo mais de 10 tipos de solução para problemas recorrentes.',
+      pt: 'Criei um servidor MCP em Rust que expõe a plataforma com 81 ferramentas para assistentes de IA, cobrindo mais de 10 tipos de solução para problemas recorrentes.',
       en: 'I built an MCP server in Rust that exposes the platform as 81 tools for AI assistants, covering more than 10 types of solution to recurring problems.',
     },
     result: {
@@ -180,16 +174,16 @@ export const CASES: readonly CaseStudy[] = [
       en: 'ASCII animation of loose hospital data coming in from the sides and dropping down the middle through three stacked layers: aggregate, clean and predict. Each piece that leaves the last one becomes a forecast alert, such as ICU occupancy tomorrow.',
     },
     problem: {
-      pt: 'O site institucional antigo não seguia o padrão que a empresa queria para se apresentar.',
-      en: 'The old company website did not follow the standard the company wanted for presenting itself.',
+      pt: 'O site institucional antigo estava desatualizado e não seguia o padrão que a empresa queria para se apresentar para os clientes.',
+      en: 'The old company website was outdated and did not meet the standard the company wanted to present to its clients.',
     },
     solution: {
-      pt: 'Os conceitos do novo site foram definidos em conjunto com a gerência. Eu implementei tudo em Next.js, incluindo o hero, em que dados soltos do hospital passam pelas etapas de agregar, tratar e predizer, e fiz toda a publicação.',
-      en: 'The concepts for the new site were worked out together with management. I built all of it in Next.js, including the hero, where loose hospital data goes through aggregating, cleaning and predicting, and did all of the publishing.',
+      pt: 'Os conceitos do novo site foram definidos em conjunto com a gerência. Implementei em Next.js, incluindo o hero, em que dados soltos do hospital passam pelas etapas de agregar, tratar e predizer. Fiz também toda a parte de publicação.',
+      en: 'The concepts for the new site were worked out together with management. I built it in Next.js, including the hero, where loose hospital data goes through aggregating, cleaning and predicting. I also handled all of the publishing.',
     },
     result: {
       pt: 'O site novo está no ar em hspsoftware.com.br, no padrão definido pela empresa, que o apresentou num post no LinkedIn.',
-      en: 'The new site is live at hspsoftware.com.br, in the standard the company set, and the company presented it in a LinkedIn post.',
+      en: 'The new site is live at hspsoftware.com.br, following the standard set by the company, which introduced it in a LinkedIn post.',
     },
     stack: ['Next.js', 'React'],
     links: [

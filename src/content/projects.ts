@@ -33,9 +33,9 @@ export const PROJECTS: readonly Project[] = [
         'O dashboard já mostra as estatísticas, e o chat responde perguntas sobre a conversa citando as mensagens que usou. Ainda estou trabalhando na detecção de momentos da relação ao longo do tempo.',
       ],
       en: [
-        'Desktop app that reads the exported file of a WhatsApp chat between two people and turns it into statistics: who sends more messages, who replies faster, favourite words and emojis, times of day, stickers and voice messages. Everything runs locally, no message ever leaves the computer.',
+        'Desktop app that reads the exported file of a WhatsApp chat between two people and turns it into statistics: who sends more messages, who replies faster, favorite words and emojis, times of day, stickers and voice messages. Everything runs locally, no message ever leaves the computer.',
         'This is the project I picked to learn some AI concepts in practice. The idea is to run a model locally, alongside the app, and work through the concepts I had only read about until now: embeddings, chunking, RAG and prompt writing. A conversation spanning years is great material for that, because it never fits whole in the model\'s context and forces you to fetch just the right excerpt before asking.',
-        'The dashboard already shows statistics, and the chat answers questions about the conversation and cites the messages it used. I am still working on detecting moments in the relationship over time.',
+        'The dashboard already shows the statistics, and the chat answers questions about the conversation and cites the messages it used. I am still working on detecting moments in the relationship over time.',
       ],
     },
   },
@@ -60,7 +60,7 @@ export const PROJECTS: readonly Project[] = [
     name: { pt: 'Spatium', en: 'Spatium' },
     summary: {
       pt: 'App de desktop para cronometrar e categorizar horas de foco.',
-      en: 'Desktop app to time and categorise focus hours.',
+      en: 'Desktop app to time and categorize focus hours.',
     },
     story: {
       pt: [
@@ -73,7 +73,7 @@ export const PROJECTS: readonly Project[] = [
       en: [
         'Desktop app to time focus sessions, built with React and TypeScript on the front-end and Tauri with Rust on the back-end, storing everything in a local SQLite database. Each session has a category, a description and notes, and the timer runs in three modes: standard, counting up; pomodoro, with focus and break cycles; and custom, with a duration chosen on the spot.',
         'Made mainly to study Rust and see how building a desktop app works (including global shortcuts and the app keeping running in the background even after it is closed).',
-        'Although I had help from AI for things like interfaces and some functions, the parts I consider the most important were done by me, such as the database modelling, the structural decisions and the logic of the core functions.',
+        'Although I had help from AI for things like interfaces and some functions, the parts I consider the most important were done by me, such as the database modeling, the structural decisions and the logic of the core functions.',
       ],
     },
   },
@@ -97,7 +97,7 @@ export const PROJECTS: readonly Project[] = [
       en: [
         'Discord bot built in Node.js with discord.js v14. It registers the /no slash command and, when someone uses it, sends a request to the public No as a Service API (https://github.com/hotheadhacker/no-as-a-service), which returns a creative way of saying "no". The API\'s answer is posted straight into the channel.',
         'The API is not mine: all the reply content comes from No as a Service. What I built is the bot around it, with the HTTP call through axios, a deferReply so Discord waits for the API without timing out, and an error message when the API does not respond.',
-        'It was a small project, made to learn asynchronous programming, integrating with external APIs and organising code in layers (commands, services and configuration kept apart), even in a bot with a single command.',
+        'It was a small project, made to learn asynchronous programming, integrating with external APIs and organizing code in layers (commands, services and configuration kept apart), even in a bot with a single command.',
       ],
     },
   },
@@ -122,7 +122,7 @@ export const PROJECTS: readonly Project[] = [
         // 'O que eu quis mudar em relação a uma simulação fechada foi deixar o tabuleiro editável a qualquer momento. O espaço pausa e despausa, o botão esquerdo do mouse acende e apaga célula mesmo com a simulação rodando, as setas ajustam o fps entre 1 e 60, a tecla \'C\' limpa o tabuleiro e \'G\' esconde as linhas da grade.',
       ],
       en: [
-        'An implementation of Conway\'s Game of Life in Python with Pygame. The board is a matrix of cells drawn as blocks, and each generation is computed by summing every cell\'s live neighbours through matrix slices: a cell with exactly three neighbours is born, one with two or three survives, the rest die. Simple to write but hard to predict, which is exactly the fun of the game.',
+        'An implementation of Conway\'s Game of Life in Python with Pygame. The board is a matrix of cells drawn as blocks, and each generation is computed by summing every cell\'s live neighbors through matrix slices: a cell with exactly three neighbors is born, one with two or three survives, the rest die. Simple to write but hard to predict, which is exactly the fun of the game.',
         'I made it as my final project for Harvard\'s CS50x, but beyond that it was my first experience building something \'alive\': I did not know what the end result would be after starting the program. That feeling was extremely interesting!',
         'The project has a few extra changes I made on my own, with the idea of evolving it later, such as raising and lowering the FPS, saving and loading the board state as JSON, and turning cells on and off while the simulation is running.',
       ],
@@ -152,8 +152,8 @@ export const PROJECTS: readonly Project[] = [
         // 'Na modelagem, o pedido guarda seus itens com chave composta de produto e pedido, o que permite congelar preço e quantidade no momento da compra, e o pagamento é um-para-um que só passa a existir depois de pago. usuário e roles vêm do banco em uma consulta única por projection em vez de duas. os erros saem padronizados por um handler central: 404 para recurso que não existe, 422 com a lista de campos inválidos, 403 no acesso negado e falha de integridade tratada em vez de virar um 500 cru. no fim, para o projeto não ficar só numa coleção do postman, escrevi um front estático em html, css e javascript puro que consome a api de ponta a ponta — catálogo com busca, detalhe do produto, carrinho no navegador, checkout, consulta de pedido e uma área de administração que só aparece para quem tem o papel.',
       ],
       en: [
-        'REST API for an e-commerce store written in Java with Spring Boot, Spring Data JPA and in-memory H2, with CRUD for products, categories and orders. The catalogue is paginated and search takes name and category, with strategies for building the queries that cut down the number of round trips to the database. It also has role-based authentication (User or Admin), which shapes what you can do inside the system.',
-        'This was my first complete back-end project, and the one that really introduced me to APIs, HTTP methods, real data modelling, query optimisation, authentication and other concepts. I built it after finishing a Spring Boot course that was sold to me as \'the technology of the future\'. Even though I disagree with that today, I cannot deny it was a great course that taught me the basics of building a solid back-end.',
+        'REST API for an e-commerce store written in Java with Spring Boot, Spring Data JPA and in-memory H2, with CRUD for products, categories and orders. The catalog is paginated and search takes name and category, with strategies for building the queries that cut down the number of round trips to the database. It also has role-based authentication (User or Admin), which shapes what you can do inside the system.',
+        'This was my first complete back-end project, and the one that really introduced me to APIs, HTTP methods, real data modeling, query optimization, authentication and other concepts. I built it after finishing a Spring Boot course that was sold to me as \'the technology of the future\'. Even though I disagree with that today, I cannot deny it was a great course that taught me the foundations of how to build a solid back-end.',
         'I am quite attached to this project, because it was made 100% without AI (except for the front-end, which I kept very simple on purpose, just for presentation).',
       ],
     },
@@ -168,7 +168,7 @@ export const PROJECTS: readonly Project[] = [
     name: { pt: 'Filter', en: 'Filter' },
     summary: {
       pt: 'Filtros de imagem em C, do cinza ao Sobel, pixel a pixel.',
-      en: 'Image filters in C, from greyscale to Sobel, pixel by pixel.',
+      en: 'Image filters in C, from grayscale to Sobel, pixel by pixel.',
     },
     story: {
       pt: [
@@ -178,8 +178,8 @@ export const PROJECTS: readonly Project[] = [
         // 'A detecção de bordas usa sobel — dois kernels 3x3, um para o gradiente horizontal e outro para o vertical, aplicados separadamente em cada canal de cor. a intensidade final de cada canal é a raiz da soma dos quadrados dos dois gradientes, saturada em 255. esse limite não é enfeite: o resultado do sobel passa fácil de 255, e como o canal é um byte sem sinal, sem o corte o valor dá a volta e um contorno forte vira preto. foi o bug que me ensinou a olhar para o tipo antes de olhar para a fórmula.',
       ],
       en: [
-        'Command-line program in C that applies four filters to images: greyscale, reflection, blur and edge detection. The filter is chosen with a flag on the call, and the program reads the file headers, walks the pixel matrix row by row and writes the output file in the same format.',
-        'It was a week-four problem set from Harvard\'s CS50x. It was a great learning experience: they only taught how to declare a matrix in C, handed over a document describing the logic behind the filters (with no mention of code) and said: \'Do it\'. Analysing a document and \'translating\' its logic into code was a fun challenge.',
+        'Command-line program in C that applies four filters to images: grayscale, reflection, blur and edge detection. The filter is chosen with a flag on the call, and the program reads the file headers, walks the pixel matrix row by row and writes the output file in the same format.',
+        'It was a week-four problem set from Harvard\'s CS50x. It was a great learning experience: they only taught how to declare a matrix in C, handed over a document describing the logic behind the filters (with no mention of code) and said: \'Do it\'. The experience of analyzing a document and \'translating\' its logic into code was a fun kind of challenging.',
       ],
     },
   },

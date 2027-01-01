@@ -8,9 +8,6 @@
  * through React, which would diff thousands of nodes every frame.
  */
 
-/** Density ramp shared by the 3D logos, dark to bright. */
-export const LOGO_RAMP = ' .:;+=xX$&#@'
-
 /** Density ramp used by the bonfire, matched to its 10-step grey palette. */
 export const FIRE_RAMP = ' .:-=+*#%@'
 
@@ -75,13 +72,3 @@ export function gridToHtml(
 
   return html
 }
-
-/** Pre-computes a 256-entry colour ramp so frames only do array lookups. */
-export function buildPalette(
-  toColor: (t: number) => string,
-): readonly string[] {
-  return Array.from({ length: 256 }, (_, i) => toColor(i / 255))
-}
-
-export const rgb = (r: number, g: number, b: number): string =>
-  `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`

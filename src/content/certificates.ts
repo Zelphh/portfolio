@@ -23,12 +23,12 @@ export const CERTIFICATES: readonly Certificate[] = [
     },
     story: {
       pt: [
-        'Graduação tecnológica na Universidade do Estado de Santa Catarina (UDESC), em andamento. A grade cobre a base que não se aprende só na prática: complexidade de algoritmo, estrutura de dados, modelagem relacional, engenharia de software e redes.',
-        'É onde a teoria encosta no que eu já faço todo dia. Boa parte do que eu sei explicar — e não só fazer — veio de trabalho de disciplina que acabei levando mais longe do que precisava.',
+        'Graduação tecnológica na Universidade do Estado de Santa Catarina (UDESC), em andamento. A grade cobre a base teórica do que não se aprende só na prática: complexidade de algoritmo, estrutura de dados, modelagem relacional, engenharia de software e redes.',
+        'É onde a teoria encosta no que eu já faço todo dia. Apesar de ter diversas matérias que poderiam ser consideradas "pré-históricas" hoje, ainda assim é um ótimo lugar para rever conceitos e aprender as coisas mais a fundo, algo que a gente tende a não fazer no dia a dia profissional.',
       ],
       en: [
-        'Technology degree at the Santa Catarina State University (UDESC), in progress. The curriculum covers the foundation you do not learn from practice alone: algorithmic complexity, data structures, relational modelling, software engineering and networks.',
-        'This is where theory meets what I already do every day. A good part of what I can explain — not just do — came from coursework I ended up taking further than it needed to go.',
+        'Technology degree at the Santa Catarina State University (UDESC), in progress. The curriculum covers the theoretical foundation you do not learn from practice alone: algorithmic complexity, data structures, relational modeling, software engineering and networks.',
+        'This is where theory meets what I already do every day. Although several subjects could be considered "prehistoric" today, it is still a great place to revisit concepts and learn things in more depth, something we tend not to do in our day-to-day professional work.',
       ],
     },
     topics: {
@@ -87,7 +87,7 @@ export const CERTIFICATES: readonly Certificate[] = [
     },
     summary: {
       pt: 'REST API, modelagem de domínio, ORM com JPA, camadas, tratamento de exceções, validação e autenticação com OAuth2 e JWT.',
-      en: 'REST API, domain modelling, ORM with JPA, layers, exception handling, validation and authentication with OAuth2 and JWT.',
+      en: 'REST API, domain modeling, ORM with JPA, layers, exception handling, validation and authentication with OAuth2 and JWT.',
     },
     story: {
       pt: [
@@ -95,7 +95,7 @@ export const CERTIFICATES: readonly Certificate[] = [
         'Foi também meu primeiro contato com autenticação stateless: tokens, claims, expiração e refresh. Foi ali que comecei a entender autenticação de verdade.',
       ],
       en: [
-        'REST API, domain modelling, ORM with JPA, layers, exception handling, data validation, SQL and JPQL query optimisation, OAuth2 and JWT.',
+        'REST API, domain modeling, ORM with JPA, layers, exception handling, data validation, SQL and JPQL query optimization, OAuth2 and JWT.',
         'It was also my first contact with stateless authentication: tokens, claims, expiry and refresh. That is where I started to truly understand authentication.',
       ],
     },
@@ -125,12 +125,14 @@ export const CERTIFICATES: readonly Certificate[] = [
     },
     story: {
       pt: [
-        'EF SET com 73/100, nível C2 do Quadro Europeu Comum de Referência — o topo da escala, usuário proficiente. Leitura com 74 e compreensão oral com 71.',
-        'Na prática é o que faz documentação, RFC, issue e code review em inglês serem o meu padrão e não um esforço extra. A maior parte do que eu estudo nunca foi traduzida, e esperar tradução é abrir mão de chegar primeiro.',
+        'EF SET com 73/100, nível C2 do Quadro Europeu Comum de Referência, usuário proficiente. Leitura com 74 e compreensão oral com 71.',
+        'Cresci consumindo conteúdo em inglês, por isso hoje em dia a escuta e a leitura são algo fluido para mim.',
+        'Consigo manter uma conversa em inglês com tranquilidade, tanto na fala quanto na escrita, e sigo praticando para evoluir cada vez mais nesses dois pontos.',
       ],
       en: [
         'EF SET score of 73/100, C2 on the Common European Framework of Reference — the top of the scale, proficient user. Reading scored 74 and listening 71.',
-        'In practice it is what makes documentation, RFCs, issues and code review in English my default rather than extra effort. Most of what I study was never translated, and waiting for a translation means giving up on getting there first.',
+        'I grew up consuming content in English, so nowadays listening and reading just flow for me.',
+        'I can comfortably hold a conversation in English, both spoken and written, and I keep practicing to get even better at both.',
       ],
     },
     topics: {

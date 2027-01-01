@@ -218,7 +218,12 @@ export function AsciiCanvas({
     resize()
     const observer = new ResizeObserver(resize)
     observer.observe(box)
-    return () => observer.disconnect()
+    // Cells are measured from the font, so measure again once it swaps in.
+    document.fonts.addEventListener('loadingdone', resize)
+    return () => {
+      observer.disconnect()
+      document.fonts.removeEventListener('loadingdone', resize)
+    }
   }, [draw, fixedRows, fontPx, stillAt, bleedTop])
 
   useAnimationLoop(

@@ -22,12 +22,12 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Front-end', en: 'Front-end' },
     blurb: {
       pt: [
-        'Minha principal skill front-end: trabalho ativamente com ela e uso diariamente nos meus projetos secundários.',
-        'Conheço o suficiente para criar páginas bem estruturadas, otimizadas e responsivas com SCSS ou Tailwind (como esta).',
+        'Minha principal skill front-end, usada no trabalho e diariamente nos meus projetos secundários.',
+        'Crio páginas bem estruturadas, otimizadas e responsivas com SCSS ou Tailwind (como esta).',
       ],
       en: [
-        'My main front-end skill: I work with it actively and use it daily on my side projects.',
-        'I know enough to build well-structured, optimised and responsive pages with SCSS or Tailwind (like this one).',
+        'My main front-end skill, used at work and daily on my side projects.',
+        'I build well-structured, optimized and responsive pages with SCSS or Tailwind (like this one).',
       ],
     },
   },
@@ -40,12 +40,10 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Back-end', en: 'Back-end' },
     blurb: {
       pt: [
-        'Minha skill profissional em back-end: uso bastante no trabalho, porém não é a que eu penso na hora de fazer um projeto secundário.',
-        'Acredito que hoje em dia há tecnologias melhores para fazer um back-end, como Rust ou Go.',
+        'Minha skill profissional em back-end: uso bastante no trabalho, porém não é a primeira que penso na hora de fazer um projeto secundário.',
       ],
       en: [
-        'My professional back-end skill: I use it a lot at work, but it is not the one I think of when starting a side project.',
-        'I believe there are better technologies for building a back-end nowadays, like Rust or Go.',
+        'My professional back-end skill: I use it a lot at work, but it is not the first one I think of when starting a side project.',
       ],
     },
   },
@@ -58,13 +56,13 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Dados', en: 'Data' },
     blurb: {
       pt: [
-        'Um ótimo gerenciador de banco de dados: uso no trabalho e, sempre que necessário, nos meus projetos pessoais.',
-        'Prefiro ele ao MySQL por razões de performance, coerência, extensibilidade, entre outros motivos.',
+        'Uso no trabalho e, sempre que necessário, nos meus projetos pessoais.',
+        'Prefiro ele ao MySQL por performance e extensibilidade.',
         'Recomendo dar uma olhada no site: https://youjustneedpostgres.com/',
       ],
       en: [
-        'A great database management system: I use it at work and, whenever needed, on my personal projects.',
-        'I prefer it over MySQL for reasons of performance, consistency, extensibility and others.',
+        'I use it at work and, whenever needed, on my personal projects.',
+        'I prefer it over MySQL for performance and extensibility.',
         'I recommend taking a look at this site: https://youjustneedpostgres.com/',
       ],
     },
@@ -78,14 +76,12 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Versionamento', en: 'Versioning' },
     blurb: {
       pt: [
-        'A ferramenta básica e mais usada para o versionamento de código.',
-        'Já resolvi muitos problemas com branches no GitHub, então acredito ter uma boa experiência.',
-        'No meu trabalho já produzi alguns workflows para automatizar processos, como sistemas de CI/CD.',
+        'Já resolvi muitos problemas com branches no GitHub.',
+        'No meu trabalho produzi workflows para automatizar processos, como sistemas de CI/CD.',
       ],
       en: [
-        'The basic and most widely used tool for code versioning.',
-        'I have solved many branch problems on GitHub, so I believe I have good experience with it.',
-        'At work I have built a few workflows to automate processes, such as CI/CD pipelines.',
+        'I have solved many branch problems on GitHub.',
+        'At work I have built workflows to automate processes, such as CI/CD pipelines.',
       ],
     },
   },
@@ -98,14 +94,10 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Infra', en: 'Infra' },
     blurb: {
       pt: [
-        'Uso no dia a dia para garantir que o projeto seja o mesmo em qualquer máquina, sem depender do sistema operacional.',
-        'Combinado com os workflows de CI/CD que já montei, essa mesma garantia continua valendo fora da minha máquina.',
-        'Ainda quero me aprofundar em partes mais avançadas.',
+        'Uso no dia a dia para garantir que o projeto seja o mesmo em qualquer máquina, sem depender do sistema operacional. Com os workflows de CI/CD que montei, essa garantia continua valendo fora da minha máquina.',
       ],
       en: [
-        'I use it every day to make sure the project is the same on any machine, regardless of the operating system.',
-        'Combined with the CI/CD workflows I have built, that same guarantee holds outside my own machine.',
-        'I still want to go deeper into the more advanced parts.',
+        'I use it every day to make sure the project is the same on any machine, regardless of the operating system. With the CI/CD workflows I have built, that guarantee holds outside my own machine.',
       ],
     },
   },
@@ -113,19 +105,19 @@ export const SKILLS: readonly Skill[] = [
     id: 'rust',
     name: 'Rust',
     tier: 'pro',
-    visual: { kind: 'icon', src: icon('rust') },
+    visual: { kind: 'ascii', logo: 'rust' },
     marqueeIcon: icon('rust'),
     note: { pt: 'Serviços', en: 'Services' },
     blurb: {
       pt: [
-        'Uso no trabalho para construir serviços que rodam à parte da aplicação principal, e sigo estudando bastante a linguagem.',
-        'Do que já estudei e usei no trabalho, ela é uma linguagem absurdamente otimizada se comparada com Node, por exemplo.',
-        'Apesar de o código seguir paradigmas nada convencionais (o que complica um pouco o aprendizado), planejo usar muito nos meus projetos pessoais.',
+        'Uso no trabalho para construir serviços que rodam à parte da aplicação principal.',
+        'Sigo estudando bastante a linguagem e planejo usar muito nos meus projetos pessoais.',
+        'Acredito que Rust tem muito futuro: vi no trabalho a diferença que ela faz em desempenho e uso de memória, e por isso quero me aprofundar cada vez mais nela.',
       ],
       en: [
-        'I use it at work to build services that run alongside the main application, and I keep studying the language a lot.',
-        'From what I have studied and used at work, it is an absurdly optimised language compared to Node, for example.',
-        'Even though the code follows quite unconventional paradigms (which makes learning it a bit harder), I plan to use it a lot on my personal projects.',
+        'I use it at work to build services that run alongside the main application.',
+        'I keep studying the language a lot and plan to use it heavily on my personal projects.',
+        'I believe Rust has a bright future: at work I have seen the difference it makes in performance and memory usage, which is why I want to keep going deeper into it.',
       ],
     },
   },
@@ -138,12 +130,12 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Back-end', en: 'Back-end' },
     blurb: {
       pt: [
-        'Já usei bastante em projetos pessoais, foi a primeira linguagem em que me aprofundei de verdade para conseguir meu primeiro emprego na área.',
-        'Foi ela quem estruturou toda a base de programação orientada a objetos que sei hoje, e posso dizer com segurança que isso me ajudou a aprender diversas outras linguagens e a pensar de forma estruturada.',
+        'Já usei bastante em projetos pessoais. Foi a primeira linguagem em que me aprofundei de verdade para conseguir meu primeiro emprego na área.',
+        'Foi ela quem estruturou toda a base de programação orientada a objetos que sei hoje, e isso me ajudou a aprender diversas outras linguagens e a pensar de forma estruturada.',
       ],
       en: [
-        'I have used it a lot on personal projects; it was the first language I really went deep into, to land my first job in the field.',
-        'It built the whole object-oriented foundation I have today, and I can safely say that helped me pick up several other languages and think in a structured way.',
+        'I have used it a lot on personal projects. It was the first language I really went deep into, to land my first job in the field.',
+        'It built the whole object-oriented foundation I have today, and that helped me pick up several other languages and think in a structured way.',
       ],
     },
   },
@@ -156,14 +148,10 @@ export const SKILLS: readonly Skill[] = [
     note: { pt: 'Fundamentos', en: 'Fundamentals' },
     blurb: {
       pt: [
-        'Foi a linguagem que me introduziu ao mundo da programação.',
-        'Já usei para alguns projetos pessoais, como jogos e atividades da escola e faculdade.',
-        'Foi nela que aprendi todos os conceitos básicos da programação.',
+        'Foi a linguagem que me introduziu ao mundo da programação. Aprendi nela todos os conceitos básicos e usei em alguns projetos pessoais, como jogos e atividades da escola e da faculdade.',
       ],
       en: [
-        'The language that introduced me to the world of programming.',
-        'I have used it on a few personal projects, like games and school and college assignments.',
-        'It is where I learned all the basic programming concepts.',
+        'The language that introduced me to the world of programming. I learned all the basic concepts with it and used it on a few personal projects, like games and school and college assignments.',
       ],
     },
   },
@@ -177,12 +165,10 @@ export const SKILLS: readonly Skill[] = [
     // TODO: link `dscommerce` to its card.
     blurb: {
       pt: [
-        'Primeiro framework que eu aprendi. Me aprofundei bastante, ao ponto de poder construir um back-end sólido com ele, como o DSCommerce.',
-        'Foi de extrema importância para eu aprender conceitos básicos como API REST, métodos HTTP e até otimização de queries.',
+        'Primeiro framework que aprendi. Me aprofundei ao ponto de construir um back-end sólido com ele, como o DSCommerce, e foi nele que aprendi API REST, métodos HTTP e até otimização de queries.',
       ],
       en: [
-        'The first framework I learned. I went deep enough to build a solid back-end with it, like DSCommerce.',
-        'It was extremely important for me to learn basic concepts such as REST APIs, HTTP methods and even query optimisation.',
+        'The first framework I learned. I went deep enough to build a solid back-end with it, like DSCommerce, and it is where I learned REST APIs, HTTP methods and even query optimization.',
       ],
     },
   },
@@ -190,20 +176,18 @@ export const SKILLS: readonly Skill[] = [
     id: 'c',
     name: 'C',
     tier: 'secondary',
-    visual: { kind: 'icon', src: icon('c') },
+    visual: { kind: 'ascii', logo: 'c' },
     marqueeIcon: icon('c'),
     note: { pt: 'Fundamentos', en: 'Fundamentals' },
     // TODO: link `filter` and keyboard-fix (not in PROJECTS yet) to their cards.
     blurb: {
       pt: [
-        'Muitos cursos que eu fiz (CS50x é um exemplo) usaram essa linguagem para ensinar lógica de programação.',
-        'Já fiz alguns projetos pessoais usando C, como um aplicador de filtros simples em imagens e um programa de remapeamento de teclas para meu teclado quebrado.',
-        'Também foi a linguagem em que eu aprendi todas as minhas matérias de estrutura de dados da faculdade.',
+        'Muitos cursos que fiz (CS50x é um exemplo) usaram essa linguagem para ensinar lógica de programação.',
+        'Já fiz alguns projetos pessoais em C, como um aplicador de filtros simples em imagens e um programa de remapeamento de teclas para meu teclado quebrado.',
       ],
       en: [
         'Many courses I took (CS50x being one) used it to teach programming logic.',
         'I have built a few personal projects in C, such as a simple image filter tool and a key-remapping program for my broken keyboard.',
-        'It is also the language in which I took all my data structures classes in college.',
       ],
     },
   },

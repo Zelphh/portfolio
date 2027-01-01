@@ -38,12 +38,15 @@ export function useFitToBox(
     const box = boxRef.current
     if (!box) return
 
+    // The art is watched too: its size changes when the web font swaps in.
+    // The transform `fit` writes does not count as a resize, so no loop.
     const observer = new ResizeObserver(fit)
     observer.observe(box)
+    if (artRef.current) observer.observe(artRef.current)
     fit()
 
     return () => observer.disconnect()
-  }, [boxRef, fit])
+  }, [artRef, boxRef, fit])
 
   return fit
 }

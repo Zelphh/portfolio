@@ -19,10 +19,10 @@ Feito na branch `feat/cases`:
 
 Falta:
 
-- [ ] Trocar "cenário A" e "cenário B" por algo que diga o que muda entre eles (ex.: menos CPU e mais CPU). Se não der para dizer, deixar só o cenário A.
+- [x] Deixar só um tempo no case do Rust (o antigo cenário A), já que não havia registro do que mudava entre os dois cenários.
 - [ ] Colocar as contribuições menores como bullets no nó da HSP na linha do tempo. Confirmar em qual cargo (estágio ou jr.) cada uma foi feita.
 - [ ] Link curto da HSP na linha do tempo para a seção de cases.
-- [ ] Comando `cases` no terminal (opcional).
+- [x] Comando `cases` no terminal.
 - [ ] Revisar a seção num celular de verdade (no print de 390px ficou ok).
 
 ## Seção "Estudos" no estilo do resto do site

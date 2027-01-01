@@ -47,11 +47,11 @@ export function SkillShowcase({
     <div
       // Re-keying on the skill id restarts the entrance animation on change.
       key={skill.id}
-      className="flex animate-rise flex-col items-start gap-6 sm:flex-row sm:items-end sm:gap-7"
+      className="flex animate-rise flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7"
     >
       {/* Both visual kinds share one box so the copy beside them starts at the
           same x-position, whichever kind the selected skill happens to use. */}
-      <div className="-mb-3.5 h-[14.375rem] w-[18.75rem] flex-none">
+      <div className="-mb-3.5 h-[14.375rem] sm:mb-0 w-[18.75rem] flex-none">
         {skill.visual.kind === 'ascii' ? (
           <LogoArt
             logo={skill.visual.logo}

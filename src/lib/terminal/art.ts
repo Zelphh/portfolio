@@ -7,7 +7,7 @@
  * without measuring anything.
  */
 
-/** The site mark, sized for `neofetch`'s left column. */
+/** The site's original mark, a triangle, kept in `neofetch`'s left column on purpose. */
 export const NEOFETCH_LOGO: readonly string[] = [
   '        /\\        ',
   '       /  \\       ',

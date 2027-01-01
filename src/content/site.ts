@@ -9,8 +9,14 @@ export const SITE = {
   /** GitHub username, for the contribution graph. */
   github: 'Zelphh',
   startYear: 2026,
-  /** Served from `public/`; the `cv` command and quick action download it. */
-  resume: '/curriculo.pdf',
+  /**
+   * Served from `public/`, one per language; the `cv` command and quick action
+   * download the one matching the page, saved under `filename`.
+   */
+  resume: {
+    pt: { href: '/curriculo.pdf', filename: 'matheus-tartari-curriculo.pdf' },
+    en: { href: '/resume.pdf', filename: 'matheus-tartari-resume.pdf' },
+  },
 } as const
 
 export const LOGO_MARK = '>_'

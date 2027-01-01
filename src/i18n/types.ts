@@ -193,9 +193,9 @@ export interface Dictionary {
       uptime: string
     }>
     skillsTierPro: string
-    skillsTierProList: string
     skillsTierSecondary: string
-    skillsTierSecondaryList: string
+    casesTitle: string
+    casesHint: string
     projectsTitle: string
     /** Suffix on the listed line of a project that is still being built. */
     projectsWip: string

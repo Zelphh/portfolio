@@ -26,7 +26,7 @@ serve o build.
 src/
 ├── app/                      Rotas (App Router)
 │   ├── [locale]/             Layout raiz, home e /projects, uma rota estática por idioma
-│   ├── fonts.ts              Fontes via next/font
+│   ├── fonts.ts              Fontes locais via next/font (arquivos em src/assets/fonts)
 │   ├── global-not-found.tsx  404 com o próprio <html>, exportado como 404.html
 │   ├── globals.css           Design tokens (@theme) e camada base
 │   ├── icon.svg              Favicon
@@ -63,7 +63,8 @@ src/
 
 public/
 ├── index.html                `/` → idioma preferido
-└── curriculo.pdf             Baixado pelo comando `cv` e pelo dock
+├── curriculo.pdf             Baixado pelo comando `cv` e pelo dock (site em português)
+└── resume.pdf                O mesmo, para o site em inglês
 ```
 
 ### Onde mexer
@@ -76,7 +77,7 @@ public/
 | Cores, fontes, easing | `src/app/globals.css` (bloco `@theme`) |
 | Comandos do console | `src/lib/terminal/commands.ts` e `names.ts` |
 | Nome, e-mail, domínio | `src/content/site.ts` |
-| Currículo | `public/curriculo.pdf` (versão em texto: `curriculo.md`) |
+| Currículo | `public/curriculo.pdf` e, em inglês, `public/resume.pdf` (versões em texto: `curriculo.md` e `resume.md`) |
 
 A seção "agora" e o comando `now` estão desativados por enquanto: ficam comentados em
 `navigation.ts`, `page.tsx`, nos dicionários e em `src/lib/terminal/`, prontos para religar.
@@ -102,8 +103,8 @@ vezes por segundo dominaria a main thread para algo decorativo.
 de `prefers-reduced-motion` — que encerra o loop em vez de rodá-lo invisível.
 
 **Alocação zero no loop.** Os motores ASCII escrevem em buffers pré-alocados
-(`Float32Array`, arrays reaproveitados) e a nuvem de pontos guarda coordenadas em arrays
-planos, com a rotação inline para não criar um objeto por ponto por frame.
+(`Float32Array`, arrays reaproveitados), e os logos 3D giram os eixos uma vez por frame em vez
+de criar um vetor por célula.
 
 **Um idioma por rota estática.** `/pt` e `/en` são gerados no build; trocar de idioma é uma
 navegação com prefetch, não um re-render de todas as strings. Sem servidor, quem resolve o

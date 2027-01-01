@@ -1,37 +1,39 @@
 'use client'
 
-import { useMemo, useRef } from 'react'
 import type { AsciiLogoName } from '@/content/types'
-import { LOGO_SPECS } from '@/lib/ascii/logos'
-import { PointCloudRenderer } from '@/lib/ascii/point-cloud'
-import { AsciiStage } from './ascii-stage'
+import {
+  createLogo,
+  LOGO_COLORS,
+  LOGO_ROWS,
+  LOGO_STILL,
+} from '@/lib/ascii/logos'
+import { AsciiCanvas } from './ascii-canvas'
 
-const FPS = 30
-/** Radians added per frame — a full turn every ~7 seconds. */
-const SPIN_STEP = 0.03
+const GLOWS = ['blur-[3px] opacity-50', 'blur-[11px] opacity-35'] as const
 
 interface LogoArtProps {
   logo: AsciiLogoName
   label: string
 }
 
-/** One of the three rotating 3D logos, picked by name. */
+/**
+ * One of the 3D skill logos, picked by name (see
+ * `@/lib/ascii/logos`). Hovering leans it towards the cursor; a click sends
+ * a ripple of light across it.
+ */
 export function LogoArt({ logo, label }: LogoArtProps) {
-  const renderer = useMemo(
-    () => new PointCloudRenderer(LOGO_SPECS[logo]),
-    [logo],
-  )
-  const angleRef = useRef(0)
-
   return (
-    <AsciiStage
+    <AsciiCanvas
+      // A field belongs to one logo, so another logo is another canvas.
+      key={logo}
       label={label}
-      fps={FPS}
-      frame={() => {
-        const html = renderer.render(angleRef.current)
-        angleRef.current += SPIN_STEP
-        return html
-      }}
+      createField={(cols, rows, aspect) => createLogo(logo, cols, rows, aspect)}
+      colors={LOGO_COLORS[logo]}
+      fps={30}
+      rows={LOGO_ROWS}
+      trail={0.3}
+      stillAt={LOGO_STILL}
+      glows={GLOWS}
     />
   )
 }

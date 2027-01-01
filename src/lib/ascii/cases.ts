@@ -379,7 +379,7 @@ export const PIPELINE_COPY: Readonly<Record<'pt' | 'en', PipelineCopy>> = {
   en: {
     steps: ['01 aggregate', '02 clean', '03 predict'],
     title: 'forecast',
-    alerts: ['ICU · 96% occupancy tomorrow', 'stock · 9 items at risk', 'costs · +14% next month'],
+    alerts: ['ICU · 96% occupancy tomorrow', 'stock · 9 items with losses', 'costs · +14% next month'],
   },
 }
 

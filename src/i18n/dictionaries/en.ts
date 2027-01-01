@@ -38,8 +38,8 @@ export const en: Dictionary = {
 
   about: {
     paragraphs: [
-      "I'm a full stack developer and work mostly on web development: back-end in Node, front-end in React and Postgres for the database. Lately I've been learning Rust, out of curiosity and because of related demands at work.",
-      "My programming foundation was built before the current AI era, so no, I don't depend on AI to write code, but I do use an AI CLI (Claude) at work to build projects.",
+      "I'm a full stack developer and work mostly on web development: back-end in Node, front-end in React and Postgres for the database. I also write services in Rust, which are now part of my day-to-day at HSP Software.",
+      "I work in a small team, so my responsibilities are broad: I've worked on everything from full stack features to independent Rust services, release automation and even the company's website.",
       'I like sharing experiences and knowledge, so feel free to get in touch.',
     ],
   },
@@ -131,7 +131,7 @@ export const en: Dictionary = {
     noCert: 'No certificate published',
     enlarge: 'Enlarge certificate',
     shelfLabel:
-      'Animated ASCII bookshelf: each study is a coloured book; hover to pull it out and click to open it just below',
+      'Animated ASCII bookshelf: each study is a colored book; hover to pull it out and click to open it just below',
     book: {
       kind: 'type',
       year: 'year',
@@ -169,11 +169,12 @@ export const en: Dictionary = {
       whoami: 'Who I am',
       neofetch: 'System summary',
       skills: 'Skills and the level of each',
+      cases: 'List the work done at HSP',
       projects: 'List the projects',
-      open: 'Open a project card',
+      open: "Open a project's page",
       certs: 'List the studies and certificates',
       cert: 'Open a certificate',
-      timeline: 'The career so far',
+      timeline: 'My career so far',
       // now: "What I'm doing now", // comando desativado junto com a seção "agora"
       contact: 'Contact channels',
       copy: 'Copy a contact',
@@ -186,7 +187,7 @@ export const en: Dictionary = {
       exit: 'Close the console',
     },
     whoami: [
-      'Full stack dev focused on Node and Postgres, with React on the front-end.',
+      'Full stack dev: back-end in Node and Postgres, front-end in React and services in Rust.',
       'I like ASCII art, terminals and things that run on their own.',
     ],
     neofetchRole: 'Junior full stack dev',
@@ -201,12 +202,12 @@ export const en: Dictionary = {
       uptime: 'Uptime',
     },
     skillsTierPro: 'Professional',
-    skillsTierProList: '  React · Node.js · PostgreSQL · Git · Docker · Rust',
     skillsTierSecondary: 'Secondary',
-    skillsTierSecondaryList: '  Java · Python · Spring Boot · C',
+    casesTitle: 'Cases',
+    casesHint: 'Run `goto cases` to jump to the section.',
     projectsTitle: 'Projects',
     projectsWip: 'In progress',
-    projectsHint: 'Run `open <id>` or `open <n>` to bring up the card.',
+    projectsHint: 'Run `open <id>` or `open <n>` to open the project page.',
     certsTitle: 'Studies',
     certsHint: 'Run `cert <id>` or `cert <n>` to open it.',
     timelineTitle: 'Career',

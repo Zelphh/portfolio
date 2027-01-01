@@ -29,7 +29,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
         'Full stack web development with Node.js, React and PostgreSQL on a general-purpose support platform for the hospital sector.',
         'Independent Rust services integrated with the main application through REST APIs, WebSocket and scheduled tasks (cron).',
         "Building CI/CD workflows to automate the team's processes.",
-        'Docker to standardise the development and deploy environments.',
+        'Docker to standardize the development and deploy environments.',
       ],
     },
     stack: ['Node.js', 'React', 'PostgreSQL', 'Rust', 'Docker', 'CI/CD', 'Next.js', 'WebSocket'],

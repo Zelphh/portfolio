@@ -1,3 +1,4 @@
+import { CASES } from '@/content/cases'
 import { CERTIFICATES } from '@/content/certificates'
 import { CONTACTS } from '@/content/contacts'
 import { isSectionId, SECTION_IDS } from '@/content/navigation'
@@ -5,7 +6,9 @@ import { isSectionId, SECTION_IDS } from '@/content/navigation'
 // import { NOW, NOW_UPDATED } from '@/content/now'
 import { PROJECTS } from '@/content/projects'
 import { SITE } from '@/content/site'
+import { SKILLS } from '@/content/skills'
 import { TIMELINE } from '@/content/timeline'
+import type { SkillTier } from '@/content/types'
 import { isLocale, LOCALES } from '@/i18n/config'
 import { format } from '@/i18n/format'
 import { pad2 } from '@/lib/utils'
@@ -33,6 +36,13 @@ import { line, type Command, type TerminalCopy } from './types'
 const PROJECT_IDS = PROJECTS.map((project) => project.id)
 const CERTIFICATE_IDS = CERTIFICATES.map((certificate) => certificate.id)
 const CONTACT_IDS = CONTACTS.map((contact) => contact.id)
+
+/** `React · Node.js · …`, every skill of one tier in the order the page lists them. */
+function skillNames(tier: SkillTier): string {
+  return SKILLS.filter((skill) => skill.tier === tier)
+    .map((skill) => skill.name)
+    .join(' · ')
+}
 
 /** Accepts either the item's id (`spatium`) or its 1-based position (`1`). */
 function resolveIndex(
@@ -97,7 +107,7 @@ const neofetch: Command = {
         [labels.host, SITE.url.replace(/^https?:\/\//, '')],
         [labels.role, t.neofetchRole],
         [labels.location, SITE.location],
-        [labels.stack, t.skillsTierProList.trim()],
+        [labels.stack, skillNames('pro')],
         [labels.projects, String(PROJECTS.length)],
         [labels.certs, String(CERTIFICATES.length)],
         [labels.language, locale],
@@ -119,9 +129,23 @@ const skills: Command = {
   run: ({ t }) => ({
     lines: [
       line(t.skillsTierPro, 'accent'),
-      line(t.skillsTierProList),
+      line(`  ${skillNames('pro')}`),
       line(t.skillsTierSecondary, 'accent'),
-      line(t.skillsTierSecondaryList),
+      line(`  ${skillNames('secondary')}`),
+    ],
+  }),
+}
+
+const cases: Command = {
+  name: 'cases',
+  run: ({ t, locale }) => ({
+    lines: [
+      line(t.casesTitle, 'accent'),
+      ...CASES.map((study, index) =>
+        line(`  ${pad2(index + 1)}  ${study.title[locale]}`),
+      ),
+      line(''),
+      line(t.casesHint),
     ],
   }),
 }
@@ -302,13 +326,9 @@ const copy: Command = {
 const cv: Command = {
   name: 'cv',
   aliases: ['curriculo', 'currículo', 'resume'],
-  run: ({ t }) => ({
+  run: ({ t, locale }) => ({
     lines: [line(t.cvDownloading)],
-    effect: {
-      type: 'download',
-      href: SITE.resume,
-      filename: 'matheus-tartari-curriculo.pdf',
-    },
+    effect: { type: 'download', ...SITE.resume[locale] },
   }),
 }
 
@@ -468,6 +488,7 @@ export const COMMANDS: Readonly<Record<CommandName, Command>> = {
   whoami,
   neofetch,
   skills,
+  cases,
   projects,
   open,
   certs,

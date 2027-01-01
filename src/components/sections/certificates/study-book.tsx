@@ -195,42 +195,45 @@ export function StudyBook({ certificate, index, locale, copy, tabId, id }: Study
               [{kind}]
             </p>
 
-            <h3 className="text-balance font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-fg">
-              {certificate.name[locale]}
-            </h3>
+            {/* Centred in whatever height the left page gives the spread. */}
+            <div className="my-auto flex flex-col gap-5">
+              <h3 className="text-balance font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-fg">
+                {certificate.name[locale]}
+              </h3>
 
-            <div className="grid gap-4 text-pretty text-[0.9375rem] leading-[1.9] text-fg-dim">
-              {certificate.story[locale].map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              <div className="grid gap-4 text-pretty text-[0.9375rem] leading-[1.9] text-fg-dim">
+                {certificate.story[locale].map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-fg-subtle">
+                {certificate.topics[locale].map((topic) => (
+                  <li key={topic}>
+                    <span className="text-[var(--book)]">#</span>
+                    {topic.toLowerCase()}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-line pt-4">
+                <span className="text-xs text-fg-ghost">
+                  {certificate.url ? copy.certNote : copy.noCert}
+                </span>
+                {certificate.url && (
+                  <a
+                    href={certificate.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-[0.8125rem] text-accent transition-colors hover:text-fg"
+                  >
+                    {copy.openCertificate}
+                  </a>
+                )}
+              </div>
             </div>
 
-            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-fg-subtle">
-              {certificate.topics[locale].map((topic) => (
-                <li key={topic}>
-                  <span className="text-[var(--book)]">#</span>
-                  {topic.toLowerCase()}
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-line pt-4">
-              <span className="text-xs text-fg-ghost">
-                {certificate.url ? copy.certNote : copy.noCert}
-              </span>
-              {certificate.url && (
-                <a
-                  href={certificate.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-[0.8125rem] text-accent transition-colors hover:text-fg"
-                >
-                  {copy.openCertificate}
-                </a>
-              )}
-            </div>
-
-            <p aria-hidden className="mt-auto pt-2 text-center text-[0.6875rem] text-fg-ghost">
+            <p aria-hidden className="pt-2 text-center text-[0.6875rem] text-fg-ghost">
               — {page + 1} —
             </p>
           </div>
