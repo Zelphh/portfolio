@@ -35,6 +35,17 @@ const TRIGGER_CLASS =
   'flex select-none items-center gap-2 rounded-full border border-line-strong bg-dock py-1.5 pl-1.5 pr-3 shadow-[0_0.5rem_1.5rem_rgba(0,0,0,0.5)] transition-[border-color,transform] duration-250 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:border-moss'
 
 /**
+ * Fades and lifts the actions trigger in and out. `display` is left out of the
+ * transition because Firefox drops to `none` at once, skipping the exit; the
+ * component applies `hidden` itself when the fade ends. Each state carries the
+ * timing of the move into it.
+ */
+const REVEAL_CLASS = 'transition-[opacity,translate,visibility]'
+const REVEAL_SHOWN_CLASS =
+  'duration-400 ease-[var(--ease-out-soft)] starting:translate-y-3 starting:opacity-0'
+const REVEAL_LEAVING_CLASS = 'invisible translate-y-5 opacity-0 duration-500 ease-in-out'
+
+/**
  * The floating bottom-left dock: a console and a short list of actions.
  *
  * Only one panel is ever open, so opening one closes the other. What each
@@ -56,6 +67,9 @@ export function CommandDock({ locale, terminal, dock }: CommandDockProps) {
   const router = useRouter()
 
   const pastHero = usePastHero()
+  const actionsShown = pastHero || panel === 'actions'
+  // Outlives `actionsShown` by the length of the exit transition.
+  const [actionsPresent, setActionsPresent] = useState(false)
   const bootedAtRef = useRef(0)
   const printRef = useRef(output.print)
   printRef.current = output.print
@@ -69,6 +83,10 @@ export function CommandDock({ locale, terminal, dock }: CommandDockProps) {
     bootedAtRef.current = Date.now()
     printRef.current(bootLines(terminal), true)
   }, [terminal])
+
+  useEffect(() => {
+    if (actionsShown) setActionsPresent(true)
+  }, [actionsShown])
 
   // Closing the console ends a game rather than leaving it to resume blind.
   useEffect(() => {
@@ -246,22 +264,35 @@ export function CommandDock({ locale, terminal, dock }: CommandDockProps) {
         onDownloadResume={() => runQuickAction('cv')}
       />
 
-      <button
-        type="button"
-        onClick={() => toggle('actions')}
-        aria-expanded={panel === 'actions'}
-        className={cn(TRIGGER_CLASS, !pastHero && panel !== 'actions' && 'hidden')}
+      <div
+        className={cn(
+          REVEAL_CLASS,
+          actionsShown ? REVEAL_SHOWN_CLASS : REVEAL_LEAVING_CLASS,
+          !actionsShown && !actionsPresent && 'hidden',
+        )}
+        onTransitionEnd={(event) => {
+          // The button's own hover transitions bubble up here too.
+          if (event.target !== event.currentTarget || event.propertyName !== 'opacity') return
+          if (!actionsShown) setActionsPresent(false)
+        }}
       >
-        <span
-          aria-hidden
-          className="grid h-[1.125rem] w-[1.125rem] place-items-center rounded-full bg-moss text-[0.625rem] font-bold leading-none text-accent"
+        <button
+          type="button"
+          onClick={() => toggle('actions')}
+          aria-expanded={panel === 'actions'}
+          className={TRIGGER_CLASS}
         >
-          ✦
-        </span>
-        <span className="text-[0.625rem] uppercase tracking-[0.18em] text-fg-dim">
-          {labels.actions}
-        </span>
-      </button>
+          <span
+            aria-hidden
+            className="grid h-[1.125rem] w-[1.125rem] place-items-center rounded-full bg-moss text-[0.625rem] font-bold leading-none text-accent"
+          >
+            ✦
+          </span>
+          <span className="text-[0.625rem] uppercase tracking-[0.18em] text-fg-dim">
+            {labels.actions}
+          </span>
+        </button>
+      </div>
 
       <button
         type="button"
